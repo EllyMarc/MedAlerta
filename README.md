@@ -39,5 +39,5 @@ O projeto prevê a utilização das seguintes APIs para obtenção e análise de
 Os documentos, materiais complementares e arquivos relacionados ao desenvolvimento do projeto podem ser acessados pelo link abaixo:
 
 **Google Drive:** [Link da pasta aqui](https://drive.google.com/drive/folders/1lnikUh3LJ4QkwXEYKN6ad0BC0oVFbHdF?usp=sharing)
-**Relatório: ** [Link do Relatório] (https://docs.google.com/document/d/15dLF1wivIwMGUunDKC1yhX6s5kOrJUT0MhiDPo4BwRo/edit?usp=sharing)
+**Relatório: ** [Link do Relatório](https://docs.google.com/document/d/1LA19-CB6BBTFXMNU-8BW6WRIMQeXcObP_hAbSFHDzIs/edit?usp=sharing)
 
