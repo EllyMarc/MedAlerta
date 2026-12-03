@@ -1,0 +1,12 @@
+# Android Studio
+.idea/
+.gradle/
+local.properties
+
+# Gradle
+**/build/
+.gradle-cache/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
