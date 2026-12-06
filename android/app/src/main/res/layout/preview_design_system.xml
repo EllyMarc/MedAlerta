@@ -200,21 +200,21 @@
 
         <include
             android:id="@+id/previewInteractionGrave"
-            layout="@layout/component_interaction_grave"
+            layout="@layout/preview_interaction_grave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"/>
 
         <include
             android:id="@+id/previewInteractionModerada"
-            layout="@layout/component_interaction_moderada"
+            layout="@layout/preview_interaction_moderada"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"/>
 
         <include
             android:id="@+id/previewInteractionLeve"
-            layout="@layout/component_interaction_leve"
+            layout="@layout/preview_interaction_leve"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"/>

@@ -246,9 +246,8 @@ public class NewAnalysisActivity extends AppCompatActivity {
     }
 
     private void setInlineNotice(int id, String title, String message) {
-        View notice = findViewById(id);
-        ((TextView) notice.findViewById(R.id.textNoticeTitle)).setText(title);
-        ((TextView) notice.findViewById(R.id.textNoticeMessage)).setText(message);
+        InlineNoticeView notice = findViewById(id);
+        notice.setNotice(title, message);
     }
 
     private void scheduleSearch() {
