@@ -1,0 +1,116 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/med_bg"
+    tools:theme="@style/Theme.MedAlerta">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="01 — SISTEMA DE DESIGN"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Label" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="MedAlerta"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Display" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Biblioteca de componentes do aplicativo."
+            android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Tipografia"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Título principal"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Display" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Título de seção"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Subtitle" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Verifique possíveis interações medicamentosas."
+            android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Botões"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Button / Primary"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.MedAlerta.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="Nova análise" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Button / Disabled"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.MedAlerta.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:enabled="false"
+            android:text="Nova análise" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Button / Secondary"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.MedAlerta.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="Nova análise" />
+
+    </LinearLayout>
+
+</ScrollView>

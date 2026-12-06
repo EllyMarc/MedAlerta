@@ -1,0 +1,32 @@
+<resources>
+
+    <style name="Widget.MedAlerta.Button.Primary"
+        parent="Widget.Material3.Button">
+
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/med_button_text</item>
+        <item name="backgroundTint">@color/med_button_background</item>
+        <item name="cornerRadius">6dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+
+    </style>
+
+    <style name="Widget.MedAlerta.Button.Secondary"
+        parent="Widget.MedAlerta.Button.Primary">
+
+        <item name="backgroundTint">@color/med_soft</item>
+        <item name="android:textColor">@color/med_primary</item>
+
+    </style>
+
+</resources>
