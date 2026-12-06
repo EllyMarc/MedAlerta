@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Identidade visual -->
+    <color name="med_ink">#172D3B</color>
+    <color name="med_primary">#043451</color>
+    <color name="med_teal">#007A70</color>
+    <color name="med_soft">#E8F6F4</color>
+
+    <!-- Superfícies -->
+    <color name="med_bg">#F5F8FA</color>
+    <color name="med_white">#FFFFFF</color>
+    <color name="med_muted">#52636D</color>
+    <color name="med_line">#D6E0E5</color>
+
+    <!-- Gravidade das interações -->
+    <color name="med_grave">#A92335</color>
+    <color name="med_moderada">#94520A</color>
+    <color name="med_leve">#28694D</color>
+
+    <!-- Fundos dos alertas -->
+    <color name="med_redbg">#FCECEE</color>
+    <color name="med_amberbg">#FFF1DF</color>
+    <color name="med_greenbg">#E7F3EC</color>
+
+    <!-- Estados -->
+    <color name="med_disabled">#DDE5E9</color>
+
+</resources>
