@@ -98,13 +98,10 @@ public class MainActivity extends AppCompatActivity {
     private void configureActions() {
 
         binding.buttonNewAnalysis.setOnClickListener(view -> {
-
-            Toast.makeText(
-                    this,
-                    "Nova análise — em desenvolvimento",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            startActivity(new android.content.Intent(
+                    MainActivity.this,
+                    NewAnalysisActivity.class
+            ));
         });
 
         binding.buttonHistory.setOnClickListener(view -> {
