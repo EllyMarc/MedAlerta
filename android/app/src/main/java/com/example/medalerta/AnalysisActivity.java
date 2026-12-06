@@ -43,6 +43,10 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private boolean hasInteraction;
 
+    // MEDALERTA_STATES_V1
+    public static final String EXTRA_DEMO_FAILURE = "demo_failure";
+    private String failure = "";
+
     // HISTORY_MODE_V1
     private boolean historyMode = false;
     private long savedAt = 0;
@@ -184,6 +188,14 @@ public class AnalysisActivity extends AppCompatActivity {
             );
         }
 
+        if (!historyMode && (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            String requested = getIntent().getStringExtra(EXTRA_DEMO_FAILURE);
+            if (savedInstanceState != null) requested = savedInstanceState.getString("failure", "");
+            if ("connection".equals(requested) || "service".equals(requested) || "invalid".equals(requested)) {
+                failure = requested;
+            }
+        }
+
         getOnBackPressedDispatcher().addCallback(
                 this,
                 new OnBackPressedCallback(true) {
@@ -199,6 +211,10 @@ public class AnalysisActivity extends AppCompatActivity {
 
             case "results":
                 showResults();
+                break;
+
+            case "error":
+                if (failure.isEmpty()) showLoading(); else showFailure();
                 break;
 
             case "details":
@@ -221,7 +237,38 @@ public class AnalysisActivity extends AppCompatActivity {
         configureScreen();
 
         // Simulação de carregamento, sem acesso à API
-        handler.postDelayed(this::showResults, 1200);
+        handler.removeCallbacksAndMessages(null);
+        handler.postDelayed(() -> {
+            if (failure.isEmpty()) showResults();
+            else showFailure();
+        }, 1200);
+    }
+
+    private void showFailure() {
+        screen = "error";
+        handler.removeCallbacksAndMessages(null);
+        setContentView(R.layout.activity_analysis_error);
+        configureScreen();
+        View connection = findViewById(R.id.connection_panel);
+        View service = findViewById(R.id.service_error_body);
+        View invalid = findViewById(R.id.invalid_panel);
+        connection.setVisibility("connection".equals(failure) ? View.VISIBLE : View.GONE);
+        service.setVisibility("service".equals(failure) ? View.VISIBLE : View.GONE);
+        invalid.setVisibility("invalid".equals(failure) ? View.VISIBLE : View.GONE);
+        if ("service".equals(failure)) {
+            setText(R.id.analysis_error_title, "Serviço indisponível");
+        } else if ("invalid".equals(failure)) {
+            setText(R.id.analysis_error_title, "Resposta inválida");
+            configureNotice("Não foi possível realizar a análise",
+                    "Os dados retornados pelo serviço não puderam ser interpretados. Nenhum resultado foi gerado.");
+        } else {
+            setText(R.id.analysis_error_title, "Não foi possível analisar");
+        }
+        findViewById(R.id.button_retry_analysis).setOnClickListener(v -> {
+            failure = "";
+            showLoading();
+        });
+        findViewById(R.id.button_return_selection).setOnClickListener(v -> finish());
     }
 
     private void showResults() {
@@ -577,6 +624,7 @@ public class AnalysisActivity extends AppCompatActivity {
     protected void onSaveInstanceState(Bundle outState) {
 
         outState.putString("screen", screen);
+        outState.putString("failure", failure);
 
         outState.putString("analysis_id", analysisId);
 

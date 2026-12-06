@@ -61,6 +61,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:id="@+id/selection_title"
             android:text="Quais medicamentos?"
             android:textSize="26sp"
             android:fontFamily="@font/inter_semibold"
@@ -93,6 +94,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:id="@+id/search_results_label"
                 android:text="RESULTADOS • DADOS FICTÍCIOS"
                 android:textAppearance="@style/TextAppearance.MedAlerta.Label"/>
 
@@ -102,14 +104,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"/>
 
-            <TextView
-                android:id="@+id/text_no_results"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Nenhum medicamento encontrado."
-                android:textAppearance="@style/TextAppearance.MedAlerta.Body"
-                android:visibility="gone"/>
+            <LinearLayout android:id="@+id/text_no_results" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" android:padding="16dp" android:background="@drawable/med_bg_empty_selection" android:visibility="gone"><TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Medicamento não encontrado" android:textSize="18sp" android:fontFamily="@font/inter_semibold" android:textColor="@color/med_primary" android:includeFontPadding="false"/><TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Confira a grafia ou pesquise pelo princípio ativo." android:textSize="14sp" android:fontFamily="@font/inter_regular" android:textColor="@color/med_muted" android:includeFontPadding="false"/></LinearLayout><LinearLayout android:id="@+id/search_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" android:padding="0dp"  android:visibility="gone"><TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Buscando medicamentos…" android:textSize="14sp" android:fontFamily="@font/inter_regular" android:textColor="@color/med_muted" android:includeFontPadding="false"/><com.google.android.material.progressindicator.LinearProgressIndicator android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:indeterminate="true" app:indicatorColor="@color/med_teal" app:trackColor="@color/med_soft" app:trackThickness="4dp"/></LinearLayout><LinearLayout android:id="@+id/search_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" android:padding="0dp"  android:visibility="gone"><include android:id="@+id/search_error_notice" layout="@layout/component_notice_inline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp"/><com.google.android.material.button.MaterialButton android:id="@+id/button_retry_search" style="@style/Widget.MedAlerta.Button.Primary" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="Tentar novamente" android:fontFamily="@font/inter_semibold" android:textSize="16sp" android:textAllCaps="false" android:textColor="@color/med_button_text" app:backgroundTint="@color/med_button_background" app:cornerRadius="6dp"/></LinearLayout><LinearLayout android:id="@+id/duplicate_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" android:padding="0dp"  android:visibility="gone"><include android:id="@+id/duplicate_notice" layout="@layout/component_notice_inline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp"/></LinearLayout>
 
         </LinearLayout>
 

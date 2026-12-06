@@ -71,6 +71,18 @@ public class NewAnalysisActivity extends AppCompatActivity {
     private View actionSpacing;
     private View instruction;
 
+    // MEDALERTA_STATES_V1
+    private final android.os.Handler searchHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private boolean searchPending, searchFailed;
+    private String nextAnalysisFailure = "";
+    private String duplicateMessage = "";
+    private View confirmation;
+    private final Runnable completeSearch = () -> {
+        searchPending = false;
+        render();
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -88,7 +100,15 @@ public class NewAnalysisActivity extends AppCompatActivity {
         }
 
         configureEvents();
+        if (savedInstanceState != null) {
+            searchFailed = savedInstanceState.getBoolean("search_failed");
+            nextAnalysisFailure = savedInstanceState.getString("next_failure", "");
+            duplicateMessage = savedInstanceState.getString("duplicate_message", "");
+        }
         render();
+        if (savedInstanceState != null && savedInstanceState.getBoolean("confirming")) {
+            requestExit();
+        }
     }
 
     private void initializeViews() {
@@ -141,6 +161,16 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
         noticeTitle.setText("Dados de demonstração");
         noticeMessage.setText("Nomes e princípios ativos fictícios.");
+        setInlineNotice(R.id.search_error_notice,
+                "Não foi possível pesquisar",
+                "Verifique a conexão e tente novamente. A pesquisa não foi concluída.");
+        findViewById(R.id.button_retry_search).setOnClickListener(v -> scheduleSearch());
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            findViewById(R.id.selection_title).setOnLongClickListener(v -> {
+                showDebugMenu();
+                return true;
+            });
+        }
     }
 
     private void configureEvents() {
@@ -169,7 +199,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
             public void onTextChanged(
                     CharSequence s, int start, int before, int count) {
 
-                render();
+                scheduleSearch();
             }
 
             @Override
@@ -179,7 +209,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
         analyzeButton.setOnClickListener(v -> {
 
-            if (selected.size() < 2) {
+            if (selected.size() < 2 || searchPending || searchFailed) {
                 return;
             }
 
@@ -200,6 +230,10 @@ public class NewAnalysisActivity extends AppCompatActivity {
                     ids
             );
 
+            if (!nextAnalysisFailure.isEmpty()) {
+                intent.putExtra(AnalysisActivity.EXTRA_DEMO_FAILURE, nextAnalysisFailure);
+                nextAnalysisFailure = "";
+            }
             startActivity(intent);
         });
     }
@@ -211,6 +245,47 @@ public class NewAnalysisActivity extends AppCompatActivity {
         renderAnalysisState();
     }
 
+    private void setInlineNotice(int id, String title, String message) {
+        View notice = findViewById(id);
+        ((TextView) notice.findViewById(R.id.textNoticeTitle)).setText(title);
+        ((TextView) notice.findViewById(R.id.textNoticeMessage)).setText(message);
+    }
+
+    private void scheduleSearch() {
+        searchHandler.removeCallbacks(completeSearch);
+        searchFailed = false;
+        duplicateMessage = "";
+        searchPending = !inputSearch.getText().toString().trim().isEmpty();
+        render();
+        if (searchPending) searchHandler.postDelayed(completeSearch, 450);
+    }
+
+    private void showDebugMenu() {
+        String[] options = {"Erro na pesquisa", "Falha de conexão na análise",
+                "Serviço indisponível na análise", "Resposta inválida na análise",
+                "Cancelar simulação"};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Testes · somente debug")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        if (inputSearch.getText().toString().trim().isEmpty()) {
+                            inputSearch.setText("Medicamento");
+                        }
+                        searchHandler.removeCallbacks(completeSearch);
+                        searchPending = false;
+                        searchFailed = true;
+                        duplicateMessage = "";
+                        render();
+                    } else if (which == 4) {
+                        nextAnalysisFailure = "";
+                        scheduleSearch();
+                    } else {
+                        nextAnalysisFailure = new String[]{"", "connection", "service", "invalid"}[which];
+                        Toast.makeText(this, "Próxima análise: falha simulada.", Toast.LENGTH_SHORT).show();
+                    }
+                }).show();
+    }
+
     private void renderSearchResults() {
 
         String query = inputSearch.getText()
@@ -219,6 +294,15 @@ public class NewAnalysisActivity extends AppCompatActivity {
                 .toLowerCase(Locale.ROOT);
 
         resultsContainer.removeAllViews();
+        View loading = findViewById(R.id.search_loading);
+        View error = findViewById(R.id.search_error);
+        View label = findViewById(R.id.search_results_label);
+        View warning = findViewById(R.id.duplicate_warning);
+        loading.setVisibility(View.GONE);
+        error.setVisibility(View.GONE);
+        label.setVisibility(View.GONE);
+        warning.setVisibility(View.GONE);
+        noResults.setVisibility(View.GONE);
 
         if (query.isEmpty()) {
             resultsSection.setVisibility(View.GONE);
@@ -227,7 +311,10 @@ public class NewAnalysisActivity extends AppCompatActivity {
         }
 
         resultsSection.setVisibility(View.VISIBLE);
-
+        if (searchPending || searchFailed) {
+            (searchPending ? loading : error).setVisibility(View.VISIBLE);
+            return;
+        }
         int matches = 0;
 
         for (DemoMedication medication : catalog) {
@@ -243,9 +330,19 @@ public class NewAnalysisActivity extends AppCompatActivity {
             }
         }
 
-        noResults.setVisibility(
-                matches == 0 ? View.VISIBLE : View.GONE
-        );
+        // A2 é uma amostra de duplicidade, oferecida depois da seleção de A.
+        if (selected.containsKey("Princípio ativo A") && !query.isEmpty()
+                && "medicamento a2 princípio ativo a".contains(query)) {
+            addMedicationRow(resultsContainer,
+                    new DemoMedication("A2", "Medicamento A2", "Princípio ativo A"), false);
+            matches++;
+        }
+        label.setVisibility(matches > 0 ? View.VISIBLE : View.GONE);
+        noResults.setVisibility(matches == 0 ? View.VISIBLE : View.GONE);
+        if (!duplicateMessage.isEmpty()) {
+            setInlineNotice(R.id.duplicate_notice, "Princípio ativo já selecionado", duplicateMessage);
+            warning.setVisibility(View.VISIBLE);
+        }
     }
 
     private void renderSelected() {
@@ -288,7 +385,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
         );
 
         selectAbove.setVisibility(
-                count == 0 && searching
+                count == 0 && searching && !searchPending && !searchFailed
                         ? View.VISIBLE : View.GONE
         );
 
@@ -333,9 +430,17 @@ public class NewAnalysisActivity extends AppCompatActivity {
             action.setOnClickListener(v -> {
 
                 selected.remove(medication.activeIngredient);
+                duplicateMessage = "";
                 render();
             });
 
+        } else if ("A2".equals(medication.id)) {
+            action.setText("+");
+            action.setContentDescription("Adicionar Medicamento A2");
+            action.setOnClickListener(v -> {
+                duplicateMessage = "O medicamento A2 contém o mesmo princípio ativo A. Selecione um princípio ativo distinto.";
+                render();
+            });
         } else if (alreadySelected) {
 
             action.setText("✓");
@@ -383,7 +488,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
         boolean searching = !inputSearch.getText()
                 .toString().trim().isEmpty();
 
-        analyzeButton.setEnabled(count >= 2);
+        analyzeButton.setEnabled(count >= 2 && !searchPending && !searchFailed);
 
         instruction.setVisibility(
                 !searching && count == 0
@@ -417,21 +522,39 @@ public class NewAnalysisActivity extends AppCompatActivity {
     }
 
     private void requestExit() {
-
+        if (confirmation != null) {
+            closeConfirmation();
+            return;
+        }
         if (selected.isEmpty()) {
-
             finish();
             return;
         }
+        android.view.inputmethod.InputMethodManager keyboard =
+                (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (keyboard != null) keyboard.hideSoftInputFromWindow(inputSearch.getWindowToken(), 0);
+        android.widget.FrameLayout content = findViewById(android.R.id.content);
+        View selectionScreen = content.getChildAt(0);
+        confirmation = getLayoutInflater().inflate(R.layout.activity_discard_selection, content, false);
+        selectionScreen.setVisibility(View.GONE);
+        content.addView(confirmation, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        confirmation.findViewById(R.id.discard_back).setOnClickListener(v -> closeConfirmation());
+        confirmation.findViewById(R.id.button_continue_selection).setOnClickListener(v -> closeConfirmation());
+        confirmation.findViewById(R.id.button_confirm_discard).setOnClickListener(v -> finish());
+    }
 
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Descartar seleção?")
-                .setMessage(
-                    "Os medicamentos selecionados serão removidos."
-                )
-                .setNegativeButton("Continuar", null)
-                .setPositiveButton("Descartar", (dialog, which) -> finish())
-                .show();
+    private void closeConfirmation() {
+        if (confirmation == null) return;
+        android.widget.FrameLayout content = findViewById(android.R.id.content);
+        content.removeView(confirmation);
+        confirmation = null;
+        content.getChildAt(0).setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected void onDestroy() {
+        searchHandler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     private void restoreSelection(Bundle state) {
@@ -474,6 +597,10 @@ public class NewAnalysisActivity extends AppCompatActivity {
                 inputSearch.getText().toString()
         );
 
+        outState.putBoolean("search_failed", searchFailed);
+        outState.putString("next_failure", nextAnalysisFailure);
+        outState.putString("duplicate_message", duplicateMessage);
+        outState.putBoolean("confirming", confirmation != null);
         super.onSaveInstanceState(outState);
     }
 
