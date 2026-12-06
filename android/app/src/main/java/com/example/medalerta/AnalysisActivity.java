@@ -43,6 +43,10 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private boolean hasInteraction;
 
+    // HISTORY_MODE_V1
+    private boolean historyMode = false;
+    private long savedAt = 0;
+
     private MaterialButton saveButton;
 
     @Override
@@ -74,6 +78,79 @@ public class AnalysisActivity extends AppCompatActivity {
             }
         }
 
+        
+        String historyId = getIntent().getStringExtra(
+                HistoryActivity.EXTRA_HISTORY_ID
+        );
+
+        JSONObject savedRecord = null;
+
+        if (historyId != null) {
+
+            try {
+
+                String raw = history().getString(
+                        historyId, null
+                );
+
+                savedRecord = new JSONObject(raw);
+
+                if (!savedRecord.optBoolean("demonstration")
+                        || !historyId.equals(savedRecord.optString("id"))
+                        || savedRecord.getInt("grave") < 0
+                        || savedRecord.getInt("grave") > 1
+                        || savedRecord.getInt("moderada") != 0
+                        || savedRecord.getInt("leve") != 0) {
+
+                    throw new IllegalStateException(
+                            "Registro não suportado"
+                    );
+                }
+
+                JSONArray storedIds =
+                        savedRecord.getJSONArray("medications");
+
+                medicationIds.clear();
+
+                for (int i = 0; i < storedIds.length(); i++) {
+
+                    String id = storedIds.getString(i);
+
+                    if (("A".equals(id)
+                            || "B".equals(id)
+                            || "C".equals(id))
+                            && !medicationIds.contains(id)) {
+
+                        medicationIds.add(id);
+                    }
+                }
+
+                if (savedRecord.getInt("grave") == 1
+                        && !(medicationIds.contains("A")
+                        && medicationIds.contains("B"))) {
+
+                    throw new IllegalStateException(
+                            "Registro inconsistente"
+                    );
+                }
+
+                historyMode = true;
+
+                savedAt = savedRecord.getLong("createdAt");
+
+            } catch (Exception error) {
+
+                Toast.makeText(
+                        this,
+                        "Não foi possível abrir a análise salva.",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                finish();
+                return;
+            }
+        }
+
         if (medicationIds.size() < 2) {
             finish();
             return;
@@ -85,6 +162,16 @@ public class AnalysisActivity extends AppCompatActivity {
                 && medicationIds.contains("B");
 
         analysisId = UUID.randomUUID().toString();
+
+        if (historyMode) {
+
+            analysisId = historyId;
+
+            hasInteraction =
+                    savedRecord.optInt("grave") > 0;
+
+            screen = "results";
+        }
 
         if (savedInstanceState != null) {
 
@@ -217,8 +304,88 @@ public class AnalysisActivity extends AppCompatActivity {
 
         updateSaveButton();
 
+        if (historyMode) {
+
+            configureSavedResult();
+        }
+
         findViewById(R.id.button_restart_analysis)
                 .setOnClickListener(v -> restartAnalysis());
+    }
+
+    private void configureSavedResult() {
+
+        String date = new java.text.SimpleDateFormat(
+                "dd MMM yyyy · HH:mm",
+                new java.util.Locale("pt", "BR")
+        ).format(new java.util.Date(savedAt));
+
+        saveButton.setEnabled(true);
+
+        saveButton.setText("Voltar ao histórico");
+
+        saveButton.setBackgroundTintList(
+                android.content.res.ColorStateList.valueOf(
+                    androidx.core.content.ContextCompat.getColor(
+                        this, R.color.med_soft
+                    )
+                )
+        );
+
+        saveButton.setTextColor(
+                androidx.core.content.ContextCompat.getColor(
+                    this, R.color.med_primary
+                )
+        );
+
+        saveButton.setOnClickListener(v -> finish());
+
+        if (hasInteraction) {
+
+            setText(
+                    R.id.result_summary,
+                    "Salvo em " + date
+            );
+
+            View editButton = findViewById(
+                    R.id.button_edit_selection
+            );
+
+            if (editButton != null) {
+
+                editButton.setVisibility(View.GONE);
+            }
+
+        } else {
+
+            java.util.List<String> names =
+                    new java.util.ArrayList<>();
+
+            for (String id : medicationIds) {
+                names.add("Medicamento " + id);
+            }
+
+            setText(
+                    R.id.result_summary,
+                    String.join(" + ", names)
+            );
+
+            TextView stage = findViewById(
+                    R.id.saved_result_stage
+            );
+
+            stage.setText(
+                    "SALVO EM " + date.toUpperCase(
+                            new java.util.Locale("pt", "BR")
+                    )
+            );
+
+            configureNotice(
+                    "Amostra fictícia · limite da consulta",
+                    "Nenhuma interação cadastrada na base "
+                    + "demonstrativa. Isso não comprova segurança."
+            );
+        }
     }
 
     private void showDetails() {
@@ -356,7 +523,9 @@ public class AnalysisActivity extends AppCompatActivity {
                 NewAnalysisActivity.class
         );
 
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (!historyMode) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        }
 
         startActivity(intent);
 

@@ -58,6 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
+        android:id="@+id/saved_result_stage"
         android:text="ETAPA 02 / RESULTADOS"
         android:textSize="12sp"
         android:includeFontPadding="false"

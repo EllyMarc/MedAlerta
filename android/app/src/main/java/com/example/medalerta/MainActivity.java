@@ -106,11 +106,10 @@ public class MainActivity extends AppCompatActivity {
 
         binding.buttonHistory.setOnClickListener(view -> {
 
-            Toast.makeText(
-                    this,
-                    "Histórico — em desenvolvimento",
-                    Toast.LENGTH_SHORT
-            ).show();
+            startActivity(new android.content.Intent(
+                    MainActivity.this,
+                    HistoryActivity.class
+            ));
 
         });
     }
