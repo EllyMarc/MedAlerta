@@ -1,4 +1,5 @@
 <ScrollView
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -77,6 +78,10 @@
 
         <com.google.android.material.button.MaterialButton
             style="@style/Widget.MedAlerta.Button.Primary"
+            app:cornerRadius="6dp"
+            app:backgroundTint="@color/med_button_background"
+            android:textColor="@color/med_button_text"
+            android:fontFamily="@font/inter_semibold"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
@@ -91,6 +96,10 @@
 
         <com.google.android.material.button.MaterialButton
             style="@style/Widget.MedAlerta.Button.Primary"
+            app:cornerRadius="6dp"
+            app:backgroundTint="@color/med_button_background"
+            android:textColor="@color/med_button_text"
+            android:fontFamily="@font/inter_semibold"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
@@ -106,11 +115,79 @@
 
         <com.google.android.material.button.MaterialButton
             style="@style/Widget.MedAlerta.Button.Secondary"
+            app:cornerRadius="6dp"
+            app:backgroundTint="@color/med_soft"
+            android:textColor="@color/med_primary"
+            android:fontFamily="@font/inter_semibold"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
             android:text="Nova análise" />
 
-    </LinearLayout>
+    
+        <!-- PREVIEW_COMPONENTS_V2 -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Pesquisa"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
+
+        <include
+            layout="@layout/component_search_field"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Medicamentos"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
+
+        <include
+            layout="@layout/component_medication_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Gravidade"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Widget.MedAlerta.Severity.Grave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Grave"/>
+
+            <TextView
+                style="@style/Widget.MedAlerta.Severity.Moderada"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Moderada"/>
+
+            <TextView
+                style="@style/Widget.MedAlerta.Severity.Leve"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Leve"/>
+
+        </LinearLayout>
+
+</LinearLayout>
 
 </ScrollView>

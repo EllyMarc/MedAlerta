@@ -1,0 +1,33 @@
+<resources>
+
+    <style name="Widget.MedAlerta.Severity" parent="">
+        <item name="android:minHeight">32dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Widget.MedAlerta.Severity.Grave"
+        parent="Widget.MedAlerta.Severity">
+        <item name="android:background">@drawable/med_bg_grave</item>
+        <item name="android:textColor">@color/med_grave</item>
+    </style>
+
+    <style name="Widget.MedAlerta.Severity.Moderada"
+        parent="Widget.MedAlerta.Severity">
+        <item name="android:background">@drawable/med_bg_moderada</item>
+        <item name="android:textColor">@color/med_moderada</item>
+    </style>
+
+    <style name="Widget.MedAlerta.Severity.Leve"
+        parent="Widget.MedAlerta.Severity">
+        <item name="android:background">@drawable/med_bg_leve</item>
+        <item name="android:textColor">@color/med_leve</item>
+    </style>
+
+</resources>
