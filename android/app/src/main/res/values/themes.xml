@@ -34,9 +34,7 @@
 
         <!-- Interface do sistema -->
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
 
-        <item name="android:forceDarkAllowed">false</item>
 
     </style>
 
