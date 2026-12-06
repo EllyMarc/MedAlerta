@@ -48,7 +48,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="CONSULTA MEDICAMENTOSA"
+            android:text="@string/med_ui_consulta_medicamentosa"
             android:textSize="12sp"
             android:textColor="@color/med_teal"
             android:fontFamily="@font/inter_semibold"
@@ -58,7 +58,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Interações\nmedicamentosas"
+            android:text="@string/med_ui_interacoes_nmedicamentosas"
             android:textSize="30sp"
             android:textColor="@color/med_primary"
             android:fontFamily="@font/inter_semibold"
@@ -68,7 +68,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Identifique potenciais interações entre os medicamentos utilizados pelo paciente."
+            android:text="@string/med_ui_identifique_potenciais_interacoes_entre_os_me"
             android:textSize="16sp"
             android:textColor="@color/med_muted"
             android:fontFamily="@font/inter_regular"
@@ -81,7 +81,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="12dp"
-            android:text="Nova análise"
+            android:text="@string/med_ui_nova_analise"
             android:textColor="@color/med_button_text"
             android:fontFamily="@font/inter_semibold"
             app:backgroundTint="@color/med_button_background"
@@ -94,7 +94,7 @@
             android:layout_height="48dp"
             android:minHeight="48dp"
             android:layout_marginTop="12dp"
-            android:text="Ver histórico"
+            android:text="@string/med_ui_ver_historico"
             android:textColor="@color/med_primary"
             android:fontFamily="@font/inter_semibold"
             app:backgroundTint="@color/med_soft"
@@ -111,7 +111,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Como funciona"
+            android:text="@string/med_ui_como_funciona"
             android:textSize="18sp"
             android:textColor="@color/med_primary"
             android:fontFamily="@font/inter_semibold"/>
@@ -128,7 +128,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="01"
+                android:text="@string/med_ui_01"
                 android:textSize="20sp"
                 android:textColor="@color/med_teal"
                 android:fontFamily="@font/inter_semibold"/>
@@ -143,7 +143,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Selecione os medicamentos"
+                    android:text="@string/med_ui_selecione_os_medicamentos"
                     android:textSize="16sp"
                     android:textColor="@color/med_primary"
                     android:fontFamily="@font/inter_semibold"/>
@@ -152,7 +152,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Pesquise e confira os princípios ativos."
+                    android:text="@string/med_ui_pesquise_e_confira_os_principios_ativos"
                     android:textSize="14sp"
                     android:textColor="@color/med_muted"
                     android:fontFamily="@font/inter_regular"/>
@@ -173,7 +173,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="02"
+                android:text="@string/med_ui_02"
                 android:textSize="20sp"
                 android:textColor="@color/med_teal"
                 android:fontFamily="@font/inter_semibold"/>
@@ -188,7 +188,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Consulte as interações"
+                    android:text="@string/med_ui_consulte_as_interacoes"
                     android:textSize="16sp"
                     android:textColor="@color/med_primary"
                     android:fontFamily="@font/inter_semibold"/>
@@ -197,7 +197,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Veja os alertas cadastrados por gravidade."
+                    android:text="@string/med_ui_veja_os_alertas_cadastrados_por_gravidade"
                     android:textSize="14sp"
                     android:textColor="@color/med_muted"
                     android:fontFamily="@font/inter_regular"/>

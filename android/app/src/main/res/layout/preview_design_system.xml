@@ -17,63 +17,63 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="01 — SISTEMA DE DESIGN"
+            android:text="@string/med_ui_01_sistema_de_design"
             android:textAppearance="@style/TextAppearance.MedAlerta.Label" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="MedAlerta"
+            android:text="@string/med_ui_medalerta"
             android:textAppearance="@style/TextAppearance.MedAlerta.Display" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Biblioteca de componentes do aplicativo."
+            android:text="@string/med_ui_biblioteca_de_componentes_do_aplicativo"
             android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Tipografia"
+            android:text="@string/med_ui_tipografia"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Título principal"
+            android:text="@string/med_ui_titulo_principal"
             android:textAppearance="@style/TextAppearance.MedAlerta.Display" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Título de seção"
+            android:text="@string/med_ui_titulo_de_secao"
             android:textAppearance="@style/TextAppearance.MedAlerta.Subtitle" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Verifique possíveis interações medicamentosas."
+            android:text="@string/med_ui_verifique_possiveis_interacoes_medicamentosas"
             android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Botões"
+            android:text="@string/med_ui_botoes"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Button / Primary"
+            android:text="@string/med_ui_button_primary"
             android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
 
         <com.google.android.material.button.MaterialButton
@@ -85,13 +85,13 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
-            android:text="Nova análise" />
+            android:text="@string/med_ui_nova_analise" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Button / Disabled"
+            android:text="@string/med_ui_button_disabled"
             android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
 
         <com.google.android.material.button.MaterialButton
@@ -104,13 +104,13 @@
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
             android:enabled="false"
-            android:text="Nova análise" />
+            android:text="@string/med_ui_nova_analise" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Button / Secondary"
+            android:text="@string/med_ui_button_secondary"
             android:textAppearance="@style/TextAppearance.MedAlerta.Body" />
 
         <com.google.android.material.button.MaterialButton
@@ -122,7 +122,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
-            android:text="Nova análise" />
+            android:text="@string/med_ui_nova_analise" />
 
     
         <!-- PREVIEW_COMPONENTS_V2 -->
@@ -131,7 +131,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Pesquisa"
+            android:text="@string/med_ui_pesquisa"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
 
         <include
@@ -144,7 +144,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Medicamentos"
+            android:text="@string/med_ui_medicamentos"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
 
         <include
@@ -157,7 +157,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Gravidade"
+            android:text="@string/med_ui_gravidade"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
 
         <LinearLayout
@@ -170,21 +170,21 @@
                 style="@style/Widget.MedAlerta.Severity.Grave"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Grave"/>
+                android:text="@string/med_ui_grave"/>
 
             <TextView
                 style="@style/Widget.MedAlerta.Severity.Moderada"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Moderada"/>
+                android:text="@string/med_ui_moderada"/>
 
             <TextView
                 style="@style/Widget.MedAlerta.Severity.Leve"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Leve"/>
+                android:text="@string/med_ui_leve"/>
 
         </LinearLayout>
 
@@ -195,7 +195,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Cards de interação"
+            android:text="@string/med_ui_cards_de_interacao"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
 
         <include
@@ -223,7 +223,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Avisos informativos"
+            android:text="@string/med_ui_avisos_informativos"
             android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
 
         <include

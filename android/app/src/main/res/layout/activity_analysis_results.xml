@@ -29,13 +29,13 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:gravity="center"
-            android:text="‹"
+            android:text="@string/med_ui_symbol"
             android:textSize="28sp"
             android:textColor="@color/med_primary"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            android:contentDescription="Voltar"/>
+            android:contentDescription="@string/med_ui_voltar"/>
 
         
     <TextView
@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Resultados"
+        android:text="@string/med_ui_resultados"
         android:textSize="18sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_ink"/>
@@ -58,7 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="ETAPA 02 / RESULTADOS"
+        android:text="@string/med_ui_etapa_02_resultados"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_teal"/>
@@ -69,7 +69,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Interações encontradas"
+        android:text="@string/med_ui_interacoes_encontradas"
         android:textSize="26sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_primary"/>
@@ -80,7 +80,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_regular"
-        android:text="2 medicamentos · 1 interação cadastrada"
+        android:text="@string/med_ui_2_medicamentos_1_interacao_cadastrada"
         android:textSize="14sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_muted"/>
@@ -112,7 +112,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="1"
+        android:text="@string/med_ui_1"
         android:textSize="26sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_grave"/>
@@ -124,7 +124,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Graves"
+        android:text="@string/med_ui_graves"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_grave"/>
@@ -145,7 +145,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="0"
+        android:text="@string/med_ui_0"
         android:textSize="26sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_moderada"/>
@@ -157,7 +157,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Moderadas"
+        android:text="@string/med_ui_moderadas"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_moderada"/>
@@ -178,7 +178,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="0"
+        android:text="@string/med_ui_0"
         android:textSize="26sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_leve"/>
@@ -190,7 +190,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Leves"
+        android:text="@string/med_ui_leves"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_leve"/>
@@ -210,7 +210,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="INTERAÇÕES POR GRAVIDADE"
+        android:text="@string/med_ui_interacoes_por_gravidade"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_teal"/>
@@ -228,7 +228,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_regular"
-        android:text="Classificação conforme os dados retornados pela base."
+        android:text="@string/med_ui_classificacao_conforme_os_dados_retornados_pe"
         android:textSize="14sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_muted"/>
@@ -242,7 +242,7 @@
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
         android:textAllCaps="false"
-        android:text="Salvar no histórico"
+        android:text="@string/med_ui_salvar_no_historico"
         android:textColor="@color/med_button_text"
         app:backgroundTint="@color/med_button_background"
         app:cornerRadius="6dp"/>
@@ -256,7 +256,7 @@
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
         android:textAllCaps="false"
-        android:text="Editar medicamentos"
+        android:text="@string/med_ui_editar_medicamentos"
         android:textColor="@color/med_primary"
         app:backgroundTint="@color/med_soft"
         app:cornerRadius="6dp"/>
@@ -270,7 +270,7 @@
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
         android:textAllCaps="false"
-        android:text="Nova análise"
+        android:text="@string/med_ui_nova_analise"
         android:textColor="@color/med_primary"
         app:backgroundTint="@color/med_soft"
         app:cornerRadius="6dp"/>
@@ -281,7 +281,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_regular"
-        android:text="Não substitui avaliação profissional."
+        android:text="@string/med_ui_nao_substitui_avaliacao_profissional"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_muted"/>

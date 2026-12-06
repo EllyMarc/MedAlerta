@@ -27,7 +27,7 @@
                 android:id="@+id/textMedicationName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Medicamento A"
+                android:text="@string/med_ui_medicamento_a"
                 android:textSize="16sp"
                 android:textColor="@color/med_ink"
                 android:fontFamily="@font/inter_semibold"/>
@@ -37,7 +37,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Princípio ativo A"
+                android:text="@string/med_ui_principio_ativo_a"
                 android:textSize="13sp"
                 android:textColor="@color/med_muted"
                 android:fontFamily="@font/inter_regular"/>
@@ -53,11 +53,11 @@
             android:minWidth="0dp"
             android:minHeight="48dp"
             android:padding="0dp"
-            android:text="+"
+            android:text="@string/med_ui_symbol_a318c24216"
             android:textSize="24sp"
             android:fontFamily="@font/inter_semibold"
             android:textColor="@color/med_teal"
-            android:contentDescription="Adicionar medicamento"
+            android:contentDescription="@string/med_ui_adicionar_medicamento"
             app:backgroundTint="@color/med_soft"
             app:cornerRadius="8dp"/>
 

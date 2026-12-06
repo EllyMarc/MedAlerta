@@ -29,13 +29,13 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:gravity="center"
-            android:text="‹"
+            android:text="@string/med_ui_symbol"
             android:textSize="28sp"
             android:textColor="@color/med_primary"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            android:contentDescription="Voltar"/>
+            android:contentDescription="@string/med_ui_voltar"/>
 
         
     <TextView
@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Nova análise"
+        android:text="@string/med_ui_nova_analise"
         android:textSize="18sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_ink"/>
@@ -62,7 +62,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="ANÁLISE EM ANDAMENTO"
+        android:text="@string/med_ui_analise_em_andamento"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_teal"/>
@@ -73,7 +73,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/inter_semibold"
-        android:text="Consultando a base…"
+        android:text="@string/med_ui_consultando_a_base"
         android:textSize="26sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_primary"/>
@@ -94,7 +94,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_regular"
-        android:text="Aguarde a identificação das possíveis interações."
+        android:text="@string/med_ui_aguarde_a_identificacao_das_possiveis_interac"
         android:textSize="14sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_muted"/>
@@ -105,7 +105,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_regular"
-        android:text="Simulação com dados fictícios."
+        android:text="@string/med_ui_simulacao_com_dados_ficticios"
         android:textSize="12sp"
         android:includeFontPadding="false"
         android:textColor="@color/med_muted"/>
