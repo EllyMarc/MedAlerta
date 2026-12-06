@@ -1,0 +1,8 @@
+<resources>
+    <string name="med_severity_grave">Grave</string>
+    <string name="med_severity_moderada">Moderada</string>
+    <string name="med_severity_leve">Leve</string>
+    <string name="med_interaction_details">Ver detalhes  →</string>
+    <string name="med_notice_title">Atenção</string>
+    <string name="med_notice_message">Ferramenta de apoio.</string>
+</resources>

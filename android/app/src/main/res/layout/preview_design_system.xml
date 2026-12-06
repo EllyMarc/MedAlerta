@@ -188,6 +188,51 @@
 
         </LinearLayout>
 
+
+        <!-- PREVIEW_COMPONENTS_V3 -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Cards de interação"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
+
+        <include
+            android:id="@+id/previewInteractionGrave"
+            layout="@layout/component_interaction_grave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"/>
+
+        <include
+            android:id="@+id/previewInteractionModerada"
+            layout="@layout/component_interaction_moderada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"/>
+
+        <include
+            android:id="@+id/previewInteractionLeve"
+            layout="@layout/component_interaction_leve"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Avisos informativos"
+            android:textAppearance="@style/TextAppearance.MedAlerta.Title"/>
+
+        <include
+            android:id="@+id/previewNotice"
+            layout="@layout/component_notice_inline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"/>
+
 </LinearLayout>
 
 </ScrollView>
