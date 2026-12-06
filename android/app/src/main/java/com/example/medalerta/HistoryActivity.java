@@ -96,7 +96,7 @@ public class HistoryActivity extends AppCompatActivity {
         searchInput =
                 findViewById(R.id.inputSearch);
 
-        searchInput.setHint("Buscar por medicamento");
+        searchInput.setHint(getString(R.string.med_java_buscar_por_medicamento_a032c15aec));
 
         searchInput.setSaveEnabled(false);
 
@@ -127,11 +127,10 @@ public class HistoryActivity extends AppCompatActivity {
         TextView message =
                 notice.findViewById(R.id.textNoticeMessage);
 
-        title.setText("Amostra fictícia");
+        title.setText(getString(R.string.med_java_amostra_ficticia_ca8992554c));
 
         message.setText(
-                "Resultados demonstrativos, "
-                + "sem significado clínico."
+                getString(R.string.med_java_resultados_demonstrativos_sem_signi_b7bc94bea7)
         );
     }
 
@@ -243,11 +242,11 @@ public class HistoryActivity extends AppCompatActivity {
         }
 
         filterAll.setText(
-                "Todos (" + records.size() + ")"
+                getString(R.string.med_java_todos_1_s_6248b5077e, String.valueOf(records.size()))
         );
 
         filterAlerts.setText(
-                "Com alertas (" + alertCount + ")"
+                getString(R.string.med_java_com_alertas_1_s_68ceba06f9, String.valueOf(alertCount))
         );
 
         configureFilter(filterAll, !alertsOnly);
@@ -295,7 +294,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         } else {
 
-            sectionLabel.setText("ANÁLISES RECENTES");
+            sectionLabel.setText(getString(R.string.med_ui_analises_recentes));
         }
 
         emptyMessage.setVisibility(
@@ -303,9 +302,7 @@ public class HistoryActivity extends AppCompatActivity {
         );
 
         emptyMessage.setText(
-                records.isEmpty()
-                        ? "Nenhuma análise salva."
-                        : "Nenhum resultado encontrado."
+                records.isEmpty() ? getString(R.string.med_ui_nenhuma_analise_salva) : getString(R.string.med_java_nenhum_resultado_encontrado_0342b98287)
         );
     }
 
@@ -341,7 +338,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         if (count == 0) {
 
-            severity.setText("Sem interação cadastrada");
+            severity.setText(getString(R.string.med_java_sem_interacao_cadastrada_853105e1ab));
 
             severity.setBackgroundResource(
                     R.drawable.med_bg_notice
@@ -359,7 +356,7 @@ public class HistoryActivity extends AppCompatActivity {
 
             if (record.optInt("grave") > 0) {
 
-                severity.setText("Grave");
+                severity.setText(getString(R.string.med_severity_grave));
 
                 severity.setBackgroundResource(
                         R.drawable.med_bg_grave
@@ -371,7 +368,7 @@ public class HistoryActivity extends AppCompatActivity {
 
             } else if (record.optInt("moderada") > 0) {
 
-                severity.setText("Moderada");
+                severity.setText(getString(R.string.med_severity_moderada));
 
                 severity.setBackgroundResource(
                         R.drawable.med_bg_moderada
@@ -383,7 +380,7 @@ public class HistoryActivity extends AppCompatActivity {
 
             } else {
 
-                severity.setText("Leve");
+                severity.setText(getString(R.string.med_severity_leve));
 
                 severity.setBackgroundResource(
                         R.drawable.med_bg_leve

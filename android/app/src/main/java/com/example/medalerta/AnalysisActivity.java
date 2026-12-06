@@ -146,7 +146,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
                 Toast.makeText(
                         this,
-                        "Não foi possível abrir a análise salva.",
+                        getString(R.string.med_java_nao_foi_possivel_abrir_a_analise_sa_afd3518e70),
                         Toast.LENGTH_SHORT
                 ).show();
 
@@ -256,13 +256,13 @@ public class AnalysisActivity extends AppCompatActivity {
         service.setVisibility("service".equals(failure) ? View.VISIBLE : View.GONE);
         invalid.setVisibility("invalid".equals(failure) ? View.VISIBLE : View.GONE);
         if ("service".equals(failure)) {
-            setText(R.id.analysis_error_title, "Serviço indisponível");
+            setText(R.id.analysis_error_title, getString(R.string.med_java_servico_indisponivel_f72c7c1359));
         } else if ("invalid".equals(failure)) {
-            setText(R.id.analysis_error_title, "Resposta inválida");
-            configureNotice("Não foi possível realizar a análise",
-                    "Os dados retornados pelo serviço não puderam ser interpretados. Nenhum resultado foi gerado.");
+            setText(R.id.analysis_error_title, getString(R.string.med_java_resposta_invalida_03d8d313bc));
+            configureNotice(getString(R.string.med_java_nao_foi_possivel_realizar_a_analise_51cbbb256a),
+                    getString(R.string.med_java_os_dados_retornados_pelo_servico_na_89804429f5));
         } else {
-            setText(R.id.analysis_error_title, "Não foi possível analisar");
+            setText(R.id.analysis_error_title, getString(R.string.med_ui_nao_foi_possivel_analisar));
         }
         findViewById(R.id.button_retry_analysis).setOnClickListener(v -> {
             failure = "";
@@ -292,8 +292,8 @@ public class AnalysisActivity extends AppCompatActivity {
             );
 
             configureNotice(
-                    "Amostra fictícia",
-                    "Resultado demonstrativo, sem significado clínico."
+                    getString(R.string.med_java_amostra_ficticia_ca8992554c),
+                    getString(R.string.med_java_resultado_demonstrativo_sem_signifi_71bf6150ad)
             );
 
             View card = findViewById(
@@ -305,7 +305,7 @@ public class AnalysisActivity extends AppCompatActivity {
             );
 
             pair.setText(
-                    "Medicamento A + Medicamento B"
+                    getString(R.string.med_ui_medicamento_a_medicamento_b)
             );
 
             View details = card.findViewById(
@@ -334,10 +334,8 @@ public class AnalysisActivity extends AppCompatActivity {
             );
 
             configureNotice(
-                    "Limite da consulta",
-                    "Base fictícia de demonstração. "
-                    + "Nenhuma interação cadastrada foi encontrada. "
-                    + "Isso não comprova segurança."
+                    getString(R.string.med_java_limite_da_consulta_7198bce99c),
+                    getString(R.string.med_java_base_ficticia_de_demonstracao_nenhu_10e30d3d9e)
             );
         }
 
@@ -369,7 +367,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
         saveButton.setEnabled(true);
 
-        saveButton.setText("Voltar ao histórico");
+        saveButton.setText(getString(R.string.med_java_voltar_ao_historico_f7a2fc9b46));
 
         saveButton.setBackgroundTintList(
                 android.content.res.ColorStateList.valueOf(
@@ -391,7 +389,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
             setText(
                     R.id.result_summary,
-                    "Salvo em " + date
+                    getString(R.string.med_java_salvo_em_1_s_63034cd2b7, String.valueOf(date))
             );
 
             View editButton = findViewById(
@@ -422,15 +420,14 @@ public class AnalysisActivity extends AppCompatActivity {
             );
 
             stage.setText(
-                    "SALVO EM " + date.toUpperCase(
+                    getString(R.string.med_java_salvo_em_1_s_3a500db996, String.valueOf(date.toUpperCase(
                             new java.util.Locale("pt", "BR")
-                    )
+                    )))
             );
 
             configureNotice(
-                    "Amostra fictícia · limite da consulta",
-                    "Nenhuma interação cadastrada na base "
-                    + "demonstrativa. Isso não comprova segurança."
+                    getString(R.string.med_java_amostra_ficticia_limite_da_consulta_4e4e0d4393),
+                    getString(R.string.med_java_nenhuma_interacao_cadastrada_na_bas_a60fe8b014)
             );
         }
     }
@@ -451,8 +448,8 @@ public class AnalysisActivity extends AppCompatActivity {
         configureScreen();
 
         configureNotice(
-                "Avaliação profissional",
-                "Consulte fontes validadas."
+                getString(R.string.med_java_avaliacao_profissional_fb0a20fb40),
+                getString(R.string.med_java_consulte_fontes_validadas_94dfb9fff9)
         );
 
         findViewById(R.id.button_return_results)
@@ -536,7 +533,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
             Toast.makeText(
                     this,
-                    "Resultado demonstrativo salvo.",
+                    getString(R.string.med_java_resultado_demonstrativo_salvo_f19f28d688),
                     Toast.LENGTH_SHORT
             ).show();
 
@@ -544,7 +541,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
             Toast.makeText(
                     this,
-                    "Não foi possível salvar o resultado.",
+                    getString(R.string.med_java_nao_foi_possivel_salvar_o_resultado_755dddb979),
                     Toast.LENGTH_SHORT
             ).show();
         }
@@ -557,9 +554,7 @@ public class AnalysisActivity extends AppCompatActivity {
         saveButton.setEnabled(!saved);
 
         saveButton.setText(
-                saved
-                        ? "Salvo no histórico"
-                        : "Salvar no histórico"
+                saved ? getString(R.string.med_java_salvo_no_historico_5b1ccef518) : getString(R.string.med_ui_salvar_no_historico)
         );
     }
 

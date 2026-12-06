@@ -159,8 +159,8 @@ public class NewAnalysisActivity extends AppCompatActivity {
         TextView noticeMessage =
                 demoNotice.findViewById(R.id.textNoticeMessage);
 
-        noticeTitle.setText("Dados de demonstração");
-        noticeMessage.setText("Nomes e princípios ativos fictícios.");
+        noticeTitle.setText(getString(R.string.med_java_dados_de_demonstracao_13e24eae78));
+        noticeMessage.setText(getString(R.string.med_java_nomes_e_principios_ativos_ficticios_f94aaab1c1));
         setInlineNotice(R.id.search_error_notice,
                 "Não foi possível pesquisar",
                 "Verifique a conexão e tente novamente. A pesquisa não foi concluída.");
@@ -265,11 +265,11 @@ public class NewAnalysisActivity extends AppCompatActivity {
                 "Serviço indisponível na análise", "Resposta inválida na análise",
                 "Cancelar simulação"};
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Testes · somente debug")
+                .setTitle(getString(R.string.med_java_testes_somente_debug_68c7256f66))
                 .setItems(options, (dialog, which) -> {
                     if (which == 0) {
                         if (inputSearch.getText().toString().trim().isEmpty()) {
-                            inputSearch.setText("Medicamento");
+                            inputSearch.setText(getString(R.string.med_java_medicamento_04e6c81452));
                         }
                         searchHandler.removeCallbacks(completeSearch);
                         searchPending = false;
@@ -281,7 +281,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
                         scheduleSearch();
                     } else {
                         nextAnalysisFailure = new String[]{"", "connection", "service", "invalid"}[which];
-                        Toast.makeText(this, "Próxima análise: falha simulada.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.med_java_proxima_analise_falha_simulada_26050c8104), Toast.LENGTH_SHORT).show();
                     }
                 }).show();
     }
@@ -356,7 +356,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
         if (!searching && count == 0) {
 
-            selectedCount.setText("Selecionados · 0");
+            selectedCount.setText(getString(R.string.med_ui_selecionados_0));
             selectedCount.setTextSize(18);
 
             selectedCount.setTextColor(
@@ -425,7 +425,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
             action.setText("−");
             action.setContentDescription(
-                    "Remover " + medication.name);
+                    getString(R.string.med_java_remover_1_s_6e37403703, String.valueOf(medication.name)));
 
             action.setOnClickListener(v -> {
 
@@ -436,7 +436,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
         } else if ("A2".equals(medication.id)) {
             action.setText("+");
-            action.setContentDescription("Adicionar Medicamento A2");
+            action.setContentDescription(getString(R.string.med_java_adicionar_medicamento_a2_d33e6460bc));
             action.setOnClickListener(v -> {
                 duplicateMessage = "O medicamento A2 contém o mesmo princípio ativo A. Selecione um princípio ativo distinto.";
                 render();
@@ -450,7 +450,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
             action.setOnClickListener(v ->
                     Toast.makeText(
                             this,
-                            "Princípio ativo já selecionado.",
+                            getString(R.string.med_java_principio_ativo_ja_selecionado_009f5743e7),
                             Toast.LENGTH_SHORT
                     ).show()
             );
@@ -459,7 +459,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
             action.setText("+");
             action.setContentDescription(
-                    "Adicionar " + medication.name);
+                    getString(R.string.med_java_adicionar_1_s_e2d524ea4f, String.valueOf(medication.name)));
 
             action.setOnClickListener(v -> {
 
@@ -503,13 +503,13 @@ public class NewAnalysisActivity extends AppCompatActivity {
         if (count >= 2) {
 
             analysisHint.setText(
-                "A consulta compara os princípios ativos cadastrados."
+                getString(R.string.med_java_a_consulta_compara_os_principios_at_92891154e5)
             );
 
         } else {
 
             analysisHint.setText(
-                "Selecione pelo menos dois princípios ativos distintos."
+                getString(R.string.med_java_selecione_pelo_menos_dois_principio_046dbeb190)
             );
         }
 

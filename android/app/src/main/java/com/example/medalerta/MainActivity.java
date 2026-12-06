@@ -86,12 +86,11 @@ public class MainActivity extends AppCompatActivity {
         );
 
         title.setText(
-                "Apoio à avaliação profissional"
+                getString(R.string.med_java_apoio_a_avaliacao_profissional_74f21af50b)
         );
 
         message.setText(
-                "Não substitui a avaliação clínica "
-                + "nem comprova segurança medicamentosa."
+                getString(R.string.med_java_nao_substitui_a_avaliacao_clinica_n_09717a72be)
         );
     }
 
