@@ -1,9 +1,47 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MedAlerta" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+<resources>
+
+    <style name="Base.Theme.MedAlerta"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Identidade visual -->
+        <item name="colorPrimary">@color/med_primary</item>
+        <item name="colorOnPrimary">@color/med_white</item>
+
+        <item name="colorSecondary">@color/med_teal</item>
+        <item name="colorOnSecondary">@color/med_white</item>
+
+        <item name="colorSecondaryContainer">@color/med_soft</item>
+        <item name="colorOnSecondaryContainer">@color/med_primary</item>
+
+        <!-- Superfícies -->
+        <item name="android:colorBackground">@color/med_bg</item>
+        <item name="android:windowBackground">@color/med_bg</item>
+
+        <item name="colorSurface">@color/med_white</item>
+        <item name="colorOnSurface">@color/med_ink</item>
+        <item name="colorOnSurfaceVariant">@color/med_muted</item>
+        <item name="colorOutline">@color/med_line</item>
+
+        <!-- Erros -->
+        <item name="colorError">@color/med_grave</item>
+        <item name="colorOnError">@color/med_white</item>
+        <item name="colorErrorContainer">@color/med_redbg</item>
+
+        <!-- Tipografia -->
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+
+        <!-- Interface do sistema -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="android:forceDarkAllowed">false</item>
+
     </style>
 
-    <style name="Theme.MedAlerta" parent="Base.Theme.MedAlerta" />
+    <style name="Theme.MedAlerta"
+        parent="Base.Theme.MedAlerta" />
+
 </resources>
+
