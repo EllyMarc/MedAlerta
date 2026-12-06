@@ -183,11 +183,24 @@ public class NewAnalysisActivity extends AppCompatActivity {
                 return;
             }
 
-            Toast.makeText(
-                    this,
-                    "Seleção validada. Análise ainda não integrada.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            ArrayList<String> ids = new ArrayList<>();
+
+            for (DemoMedication medication : selected.values()) {
+                ids.add(medication.id);
+            }
+
+            android.content.Intent intent =
+                    new android.content.Intent(
+                            this,
+                            AnalysisActivity.class
+                    );
+
+            intent.putStringArrayListExtra(
+                    AnalysisActivity.EXTRA_MEDICATIONS,
+                    ids
+            );
+
+            startActivity(intent);
         });
     }
 

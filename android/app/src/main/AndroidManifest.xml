@@ -27,6 +27,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
 
+    
+        <activity
+            android:name=".AnalysisActivity"
+            android:exported="false"/>
+
     </application>
+
 
 </manifest>
