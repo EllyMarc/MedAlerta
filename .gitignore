@@ -10,3 +10,11 @@ local.properties
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
+
+# Maven
+**/target/
+
+# Configurações locais e arquivos secretos
+.env
+.env.*
+!.env.example
