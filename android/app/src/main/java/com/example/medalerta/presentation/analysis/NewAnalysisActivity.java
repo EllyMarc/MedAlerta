@@ -1,4 +1,7 @@
-package com.example.medalerta;
+package com.example.medalerta.presentation.analysis;
+import com.example.medalerta.R;
+import com.example.medalerta.presentation.components.InlineNoticeView;
+import com.example.medalerta.presentation.results.AnalysisActivity;
 
 import android.os.Bundle;
 import android.text.Editable;
@@ -29,6 +32,8 @@ import java.util.Locale;
 import java.util.Map;
 
 public class NewAnalysisActivity extends AppCompatActivity {
+    private NewAnalysisViewModel vm;
+
 
     private static class DemoMedication {
 
@@ -74,9 +79,10 @@ public class NewAnalysisActivity extends AppCompatActivity {
     // MEDALERTA_STATES_V1
     private final android.os.Handler searchHandler =
             new android.os.Handler(android.os.Looper.getMainLooper());
-    private boolean searchPending, searchFailed;
-    private String nextAnalysisFailure = "";
-    private String duplicateMessage = "";
+    private boolean searchPending;
+
+
+
     private View confirmation;
     private final Runnable completeSearch = () -> {
         searchPending = false;
@@ -87,6 +93,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        vm = new androidx.lifecycle.ViewModelProvider(this).get(NewAnalysisViewModel.class);
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
 
@@ -101,9 +108,9 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
         configureEvents();
         if (savedInstanceState != null) {
-            searchFailed = savedInstanceState.getBoolean("search_failed");
-            nextAnalysisFailure = savedInstanceState.getString("next_failure", "");
-            duplicateMessage = savedInstanceState.getString("duplicate_message", "");
+            vm.searchFailed = savedInstanceState.getBoolean("search_failed");
+            vm.nextAnalysisFailure = savedInstanceState.getString("next_failure", "");
+            vm.duplicateMessage = savedInstanceState.getString("duplicate_message", "");
         }
         render();
         if (savedInstanceState != null && savedInstanceState.getBoolean("confirming")) {
@@ -209,7 +216,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
         analyzeButton.setOnClickListener(v -> {
 
-            if (selected.size() < 2 || searchPending || searchFailed) {
+            if (selected.size() < 2 || searchPending || vm.searchFailed) {
                 return;
             }
 
@@ -230,9 +237,9 @@ public class NewAnalysisActivity extends AppCompatActivity {
                     ids
             );
 
-            if (!nextAnalysisFailure.isEmpty()) {
-                intent.putExtra(AnalysisActivity.EXTRA_DEMO_FAILURE, nextAnalysisFailure);
-                nextAnalysisFailure = "";
+            if (!vm.nextAnalysisFailure.isEmpty()) {
+                intent.putExtra(AnalysisActivity.EXTRA_DEMO_FAILURE, vm.nextAnalysisFailure);
+                vm.nextAnalysisFailure = "";
             }
             startActivity(intent);
         });
@@ -252,8 +259,8 @@ public class NewAnalysisActivity extends AppCompatActivity {
 
     private void scheduleSearch() {
         searchHandler.removeCallbacks(completeSearch);
-        searchFailed = false;
-        duplicateMessage = "";
+        vm.searchFailed = false;
+        vm.duplicateMessage = "";
         searchPending = !inputSearch.getText().toString().trim().isEmpty();
         render();
         if (searchPending) searchHandler.postDelayed(completeSearch, 450);
@@ -272,14 +279,14 @@ public class NewAnalysisActivity extends AppCompatActivity {
                         }
                         searchHandler.removeCallbacks(completeSearch);
                         searchPending = false;
-                        searchFailed = true;
-                        duplicateMessage = "";
+                        vm.searchFailed = true;
+                        vm.duplicateMessage = "";
                         render();
                     } else if (which == 4) {
-                        nextAnalysisFailure = "";
+                        vm.nextAnalysisFailure = "";
                         scheduleSearch();
                     } else {
-                        nextAnalysisFailure = new String[]{"", "connection", "service", "invalid"}[which];
+                        vm.nextAnalysisFailure = new String[]{"", "connection", "service", "invalid"}[which];
                         Toast.makeText(this, getString(R.string.med_java_proxima_analise_falha_simulada_26050c8104), Toast.LENGTH_SHORT).show();
                     }
                 }).show();
@@ -310,7 +317,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
         }
 
         resultsSection.setVisibility(View.VISIBLE);
-        if (searchPending || searchFailed) {
+        if (searchPending || vm.searchFailed) {
             (searchPending ? loading : error).setVisibility(View.VISIBLE);
             return;
         }
@@ -338,8 +345,8 @@ public class NewAnalysisActivity extends AppCompatActivity {
         }
         label.setVisibility(matches > 0 ? View.VISIBLE : View.GONE);
         noResults.setVisibility(matches == 0 ? View.VISIBLE : View.GONE);
-        if (!duplicateMessage.isEmpty()) {
-            setInlineNotice(R.id.duplicate_notice, "Princípio ativo já selecionado", duplicateMessage);
+        if (!vm.duplicateMessage.isEmpty()) {
+            setInlineNotice(R.id.duplicate_notice, "Princípio ativo já selecionado", vm.duplicateMessage);
             warning.setVisibility(View.VISIBLE);
         }
     }
@@ -384,7 +391,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
         );
 
         selectAbove.setVisibility(
-                count == 0 && searching && !searchPending && !searchFailed
+                count == 0 && searching && !searchPending && !vm.searchFailed
                         ? View.VISIBLE : View.GONE
         );
 
@@ -429,7 +436,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
             action.setOnClickListener(v -> {
 
                 selected.remove(medication.activeIngredient);
-                duplicateMessage = "";
+                vm.duplicateMessage = "";
                 render();
             });
 
@@ -437,7 +444,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
             action.setText("+");
             action.setContentDescription(getString(R.string.med_java_adicionar_medicamento_a2_d33e6460bc));
             action.setOnClickListener(v -> {
-                duplicateMessage = "O medicamento A2 contém o mesmo princípio ativo A. Selecione um princípio ativo distinto.";
+                vm.duplicateMessage = "O medicamento A2 contém o mesmo princípio ativo A. Selecione um princípio ativo distinto.";
                 render();
             });
         } else if (alreadySelected) {
@@ -487,7 +494,7 @@ public class NewAnalysisActivity extends AppCompatActivity {
         boolean searching = !inputSearch.getText()
                 .toString().trim().isEmpty();
 
-        analyzeButton.setEnabled(count >= 2 && !searchPending && !searchFailed);
+        analyzeButton.setEnabled(count >= 2 && !searchPending && !vm.searchFailed);
 
         instruction.setVisibility(
                 !searching && count == 0
@@ -596,9 +603,9 @@ public class NewAnalysisActivity extends AppCompatActivity {
                 inputSearch.getText().toString()
         );
 
-        outState.putBoolean("search_failed", searchFailed);
-        outState.putString("next_failure", nextAnalysisFailure);
-        outState.putString("duplicate_message", duplicateMessage);
+        outState.putBoolean("search_failed", vm.searchFailed);
+        outState.putString("next_failure", vm.nextAnalysisFailure);
+        outState.putString("duplicate_message", vm.duplicateMessage);
         outState.putBoolean("confirming", confirmation != null);
         super.onSaveInstanceState(outState);
     }

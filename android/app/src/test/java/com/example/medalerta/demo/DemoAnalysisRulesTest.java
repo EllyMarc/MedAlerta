@@ -1,4 +1,5 @@
 package com.example.medalerta.demo;
+import com.example.medalerta.data.demo.DemoAnalysisRules;
 
 import org.junit.Test;
 

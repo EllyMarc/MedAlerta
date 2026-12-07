@@ -1,4 +1,5 @@
-package com.example.medalerta;
+package com.example.medalerta.presentation.components;
+import com.example.medalerta.R;
 
 import android.content.Context;
 import android.util.AttributeSet;

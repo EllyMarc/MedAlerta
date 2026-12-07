@@ -1,6 +1,8 @@
-package com.example.medalerta;
-
-import com.example.medalerta.demo.DemoHistoryStore;
+package com.example.medalerta.presentation.history;
+import com.example.medalerta.data.repository.DemoHistoryRepository;
+import com.example.medalerta.R;
+import com.example.medalerta.presentation.results.AnalysisActivity;
+import com.example.medalerta.presentation.analysis.NewAnalysisActivity;
 
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
@@ -31,6 +33,8 @@ import java.util.List;
 import java.util.Locale;
 
 public class HistoryActivity extends AppCompatActivity {
+    private HistoryViewModel vm;
+
 
     public static final String EXTRA_HISTORY_ID =
             "history_analysis_id";
@@ -49,7 +53,7 @@ public class HistoryActivity extends AppCompatActivity {
 
     private View clearSearch;
 
-    private boolean alertsOnly = false;
+
 
     private final SimpleDateFormat dateFormat =
             new SimpleDateFormat(
@@ -61,6 +65,7 @@ public class HistoryActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        vm = new androidx.lifecycle.ViewModelProvider(this).get(HistoryViewModel.class);
 
         WindowCompat.setDecorFitsSystemWindows(
                 getWindow(), false
@@ -74,7 +79,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         if (savedInstanceState != null) {
 
-            alertsOnly = savedInstanceState.getBoolean(
+            vm.alertsOnly = savedInstanceState.getBoolean(
                     "alerts_only"
             );
 
@@ -143,13 +148,13 @@ public class HistoryActivity extends AppCompatActivity {
 
         filterAll.setOnClickListener(v -> {
 
-            alertsOnly = false;
+            vm.alertsOnly = false;
             render();
         });
 
         filterAlerts.setOnClickListener(v -> {
 
-            alertsOnly = true;
+            vm.alertsOnly = true;
             render();
         });
 
@@ -193,7 +198,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         records.clear();
 
-        DemoHistoryStore.preferences(this).getAll().forEach((key, value) -> {
+        DemoHistoryRepository.preferences(this).getAll().forEach((key, value) -> {
 
             if (!(value instanceof String)) {
                 return;
@@ -248,8 +253,8 @@ public class HistoryActivity extends AppCompatActivity {
                 getString(R.string.med_java_com_alertas_1_s_68ceba06f9, String.valueOf(alertCount))
         );
 
-        configureFilter(filterAll, !alertsOnly);
-        configureFilter(filterAlerts, alertsOnly);
+        configureFilter(filterAll, !vm.alertsOnly);
+        configureFilter(filterAlerts, vm.alertsOnly);
 
         String query = normalize(
                 searchInput.getText().toString()
@@ -265,7 +270,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         for (JSONObject record : records) {
 
-            if (alertsOnly && interactionCount(record) == 0) {
+            if (vm.alertsOnly && interactionCount(record) == 0) {
                 continue;
             }
 
@@ -285,7 +290,7 @@ public class HistoryActivity extends AppCompatActivity {
                     visibleCount + " RESULTADO(S) · BUSCA DEMONSTRATIVA"
             );
 
-        } else if (alertsOnly) {
+        } else if (vm.alertsOnly) {
 
             sectionLabel.setText(
                     visibleCount + " ANÁLISE(S) COM ALERTA"
@@ -528,7 +533,7 @@ public class HistoryActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
 
-        outState.putBoolean("alerts_only", alertsOnly);
+        outState.putBoolean("alerts_only", vm.alertsOnly);
 
         outState.putString(
                 "query",

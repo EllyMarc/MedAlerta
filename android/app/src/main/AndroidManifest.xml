@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MedAlerta">
         <activity
-            android:name=".MainActivity"
+            android:name=".presentation.home.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,18 +23,18 @@
         </activity>
     
         <activity
-            android:name=".NewAnalysisActivity"
+            android:name=".presentation.analysis.NewAnalysisActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
 
     
         <activity
-            android:name=".AnalysisActivity"
+            android:name=".presentation.results.AnalysisActivity"
             android:exported="false"/>
 
     
         <activity
-            android:name=".HistoryActivity"
+            android:name=".presentation.history.HistoryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
 

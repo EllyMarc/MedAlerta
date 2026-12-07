@@ -1,4 +1,7 @@
-package com.example.medalerta;
+package com.example.medalerta.presentation.home;
+import com.example.medalerta.R;
+import com.example.medalerta.presentation.history.HistoryActivity;
+import com.example.medalerta.presentation.analysis.NewAnalysisActivity;
 
 import android.os.Bundle;
 import android.os.Handler;

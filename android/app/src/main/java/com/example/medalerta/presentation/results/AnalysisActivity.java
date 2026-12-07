@@ -1,8 +1,9 @@
-package com.example.medalerta;
-
-import com.example.medalerta.demo.DemoHistoryStore;
-
-import com.example.medalerta.demo.DemoAnalysisRules;
+package com.example.medalerta.presentation.results;
+import com.example.medalerta.data.repository.DemoHistoryRepository;
+import com.example.medalerta.data.repository.DemoAnalysisRepository;
+import com.example.medalerta.R;
+import com.example.medalerta.presentation.history.HistoryActivity;
+import com.example.medalerta.presentation.analysis.NewAnalysisActivity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -29,31 +30,33 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 public class AnalysisActivity extends AppCompatActivity {
+    private AnalysisViewModel vm;
+
 
     public static final String EXTRA_MEDICATIONS =
             "selected_medications";
 
     public static final String HISTORY_PREFS =
-            DemoHistoryStore.PREFS_NAME;
+            DemoHistoryRepository.PREFS_NAME;
 
     private final Handler handler =
             new Handler(Looper.getMainLooper());
 
     private ArrayList<String> medicationIds;
 
-    private String analysisId;
 
-    private String screen = "loading";
 
-    private boolean hasInteraction;
+
+
+
 
     // MEDALERTA_STATES_V1
     public static final String EXTRA_DEMO_FAILURE = "demo_failure";
-    private String failure = "";
+
 
     // HISTORY_MODE_V1
-    private boolean historyMode = false;
-    private long savedAt = 0;
+
+
 
     private MaterialButton saveButton;
 
@@ -61,6 +64,7 @@ public class AnalysisActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        vm = new androidx.lifecycle.ViewModelProvider(this).get(AnalysisViewModel.class);
 
         WindowCompat.setDecorFitsSystemWindows(
                 getWindow(), false
@@ -76,7 +80,7 @@ public class AnalysisActivity extends AppCompatActivity {
         if (received != null) {
             for (String id : received) {
 
-                if ((DemoAnalysisRules.isSupportedMedication(id))
+                if ((DemoAnalysisRepository.isSupportedMedication(id))
                         && !medicationIds.contains(id)) {
 
                     medicationIds.add(id);
@@ -122,7 +126,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
                     String id = storedIds.getString(i);
 
-                    if ((DemoAnalysisRules.isSupportedMedication(id))
+                    if ((DemoAnalysisRepository.isSupportedMedication(id))
                             && !medicationIds.contains(id)) {
 
                         medicationIds.add(id);
@@ -138,9 +142,9 @@ public class AnalysisActivity extends AppCompatActivity {
                     );
                 }
 
-                historyMode = true;
+                vm.historyMode = true;
 
-                savedAt = savedRecord.getLong("createdAt");
+                vm.savedAt = savedRecord.getLong("createdAt");
 
             } catch (Exception error) {
 
@@ -161,36 +165,36 @@ public class AnalysisActivity extends AppCompatActivity {
         }
 
         // Regra exclusivamente fictícia
-        hasInteraction = DemoAnalysisRules.hasRegisteredInteraction(medicationIds);
+        vm.hasInteraction = DemoAnalysisRepository.hasRegisteredInteraction(medicationIds);
 
-        analysisId = UUID.randomUUID().toString();
+        vm.analysisId = UUID.randomUUID().toString();
 
-        if (historyMode) {
+        if (vm.historyMode) {
 
-            analysisId = historyId;
+            vm.analysisId = historyId;
 
-            hasInteraction =
+            vm.hasInteraction =
                     savedRecord.optInt("grave") > 0;
 
-            screen = "results";
+            vm.screen = "results";
         }
 
         if (savedInstanceState != null) {
 
-            analysisId = savedInstanceState.getString(
-                    "analysis_id", analysisId
+            vm.analysisId = savedInstanceState.getString(
+                    "analysis_id", vm.analysisId
             );
 
-            screen = savedInstanceState.getString(
+            vm.screen = savedInstanceState.getString(
                     "screen", "loading"
             );
         }
 
-        if (!historyMode && (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+        if (!vm.historyMode && (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             String requested = getIntent().getStringExtra(EXTRA_DEMO_FAILURE);
             if (savedInstanceState != null) requested = savedInstanceState.getString("failure", "");
             if ("connection".equals(requested) || "service".equals(requested) || "invalid".equals(requested)) {
-                failure = requested;
+                vm.failure = requested;
             }
         }
 
@@ -205,14 +209,14 @@ public class AnalysisActivity extends AppCompatActivity {
                 }
         );
 
-        switch (screen) {
+        switch (vm.screen) {
 
             case "results":
                 showResults();
                 break;
 
             case "error":
-                if (failure.isEmpty()) showLoading(); else showFailure();
+                if (vm.failure.isEmpty()) showLoading(); else showFailure();
                 break;
 
             case "details":
@@ -226,7 +230,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private void showLoading() {
 
-        screen = "loading";
+        vm.screen = "loading";
 
         setContentView(
                 R.layout.activity_analysis_loading
@@ -237,25 +241,25 @@ public class AnalysisActivity extends AppCompatActivity {
         // Simulação de carregamento, sem acesso à API
         handler.removeCallbacksAndMessages(null);
         handler.postDelayed(() -> {
-            if (failure.isEmpty()) showResults();
+            if (vm.failure.isEmpty()) showResults();
             else showFailure();
         }, 1200);
     }
 
     private void showFailure() {
-        screen = "error";
+        vm.screen = "error";
         handler.removeCallbacksAndMessages(null);
         setContentView(R.layout.activity_analysis_error);
         configureScreen();
         View connection = findViewById(R.id.connection_panel);
         View service = findViewById(R.id.service_error_body);
         View invalid = findViewById(R.id.invalid_panel);
-        connection.setVisibility("connection".equals(failure) ? View.VISIBLE : View.GONE);
-        service.setVisibility("service".equals(failure) ? View.VISIBLE : View.GONE);
-        invalid.setVisibility("invalid".equals(failure) ? View.VISIBLE : View.GONE);
-        if ("service".equals(failure)) {
+        connection.setVisibility("connection".equals(vm.failure) ? View.VISIBLE : View.GONE);
+        service.setVisibility("service".equals(vm.failure) ? View.VISIBLE : View.GONE);
+        invalid.setVisibility("invalid".equals(vm.failure) ? View.VISIBLE : View.GONE);
+        if ("service".equals(vm.failure)) {
             setText(R.id.analysis_error_title, getString(R.string.med_java_servico_indisponivel_f72c7c1359));
-        } else if ("invalid".equals(failure)) {
+        } else if ("invalid".equals(vm.failure)) {
             setText(R.id.analysis_error_title, getString(R.string.med_java_resposta_invalida_03d8d313bc));
             configureNotice(getString(R.string.med_java_nao_foi_possivel_realizar_a_analise_51cbbb256a),
                     getString(R.string.med_java_os_dados_retornados_pelo_servico_na_89804429f5));
@@ -263,7 +267,7 @@ public class AnalysisActivity extends AppCompatActivity {
             setText(R.id.analysis_error_title, getString(R.string.med_ui_nao_foi_possivel_analisar));
         }
         findViewById(R.id.button_retry_analysis).setOnClickListener(v -> {
-            failure = "";
+            vm.failure = "";
             showLoading();
         });
         findViewById(R.id.button_return_selection).setOnClickListener(v -> finish());
@@ -271,11 +275,11 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private void showResults() {
 
-        screen = "results";
+        vm.screen = "results";
 
         handler.removeCallbacksAndMessages(null);
 
-        if (hasInteraction) {
+        if (vm.hasInteraction) {
 
             setContentView(
                     R.layout.activity_analysis_results
@@ -347,7 +351,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
         updateSaveButton();
 
-        if (historyMode) {
+        if (vm.historyMode) {
 
             configureSavedResult();
         }
@@ -361,7 +365,7 @@ public class AnalysisActivity extends AppCompatActivity {
         String date = new java.text.SimpleDateFormat(
                 "dd MMM yyyy · HH:mm",
                 new java.util.Locale("pt", "BR")
-        ).format(new java.util.Date(savedAt));
+        ).format(new java.util.Date(vm.savedAt));
 
         saveButton.setEnabled(true);
 
@@ -383,7 +387,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
         saveButton.setOnClickListener(v -> finish());
 
-        if (hasInteraction) {
+        if (vm.hasInteraction) {
 
             setText(
                     R.id.result_summary,
@@ -432,12 +436,12 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private void showDetails() {
 
-        if (!hasInteraction) {
+        if (!vm.hasInteraction) {
             showResults();
             return;
         }
 
-        screen = "details";
+        vm.screen = "details";
 
         setContentView(
                 R.layout.activity_interaction_details
@@ -491,12 +495,12 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private SharedPreferences history() {
 
-        return DemoHistoryStore.preferences(this);
+        return DemoHistoryRepository.preferences(this);
     }
 
     private void saveResult() {
 
-        if (history().contains(analysisId)) {
+        if (history().contains(vm.analysisId)) {
             updateSaveButton();
             return;
         }
@@ -505,18 +509,18 @@ public class AnalysisActivity extends AppCompatActivity {
 
             JSONObject result = new JSONObject();
 
-            result.put("id", analysisId);
+            result.put("id", vm.analysisId);
             result.put("createdAt", System.currentTimeMillis());
             result.put("medications", new JSONArray(medicationIds));
             result.put("medicationCount", medicationIds.size());
-            result.put("grave", hasInteraction ? 1 : 0);
+            result.put("grave", vm.hasInteraction ? 1 : 0);
             result.put("moderada", 0);
             result.put("leve", 0);
             result.put("demonstration", true);
 
             boolean saved = history()
                     .edit()
-                    .putString(analysisId, result.toString())
+                    .putString(vm.analysisId, result.toString())
                     .commit();
 
             if (!saved) {
@@ -545,7 +549,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private void updateSaveButton() {
 
-        boolean saved = history().contains(analysisId);
+        boolean saved = history().contains(vm.analysisId);
 
         saveButton.setEnabled(!saved);
 
@@ -561,7 +565,7 @@ public class AnalysisActivity extends AppCompatActivity {
                 NewAnalysisActivity.class
         );
 
-        if (!historyMode) {
+        if (!vm.historyMode) {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         }
 
@@ -572,7 +576,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private void navigateBack() {
 
-        if ("details".equals(screen)) {
+        if ("details".equals(vm.screen)) {
 
             showResults();
 
@@ -614,10 +618,10 @@ public class AnalysisActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
 
-        outState.putString("screen", screen);
-        outState.putString("failure", failure);
+        outState.putString("screen", vm.screen);
+        outState.putString("failure", vm.failure);
 
-        outState.putString("analysis_id", analysisId);
+        outState.putString("analysis_id", vm.analysisId);
 
         super.onSaveInstanceState(outState);
     }

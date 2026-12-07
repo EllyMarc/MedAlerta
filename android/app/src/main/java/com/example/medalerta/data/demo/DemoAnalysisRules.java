@@ -1,4 +1,4 @@
-package com.example.medalerta.demo;
+package com.example.medalerta.data.demo;
 
 import java.util.Collection;
 
