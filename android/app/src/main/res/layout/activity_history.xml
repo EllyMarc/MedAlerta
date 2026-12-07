@@ -20,9 +20,9 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal" android:minHeight="48dp">
 
             <TextView
                 android:id="@+id/history_back"
@@ -81,7 +81,7 @@
         <include
             layout="@layout/component_search_field"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"/>
 
         <LinearLayout
@@ -131,7 +131,7 @@
         android:id="@+id/button_clear_search"
         style="@style/Widget.MedAlerta.Button.Secondary"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:layout_marginTop="12dp"
         android:text="@string/med_ui_limpar_busca"
@@ -139,7 +139,7 @@
         android:fontFamily="@font/inter_semibold"
         android:textAllCaps="false"
         app:backgroundTint="@color/med_soft"
-        app:cornerRadius="6dp"/>
+        app:cornerRadius="6dp" android:singleLine="false"/>
 
 
         
@@ -171,7 +171,7 @@
         android:textSize="14sp"
         android:textColor="@color/med_muted"
         android:fontFamily="@font/inter_regular"
-        android:includeFontPadding="false"/>
+        android:includeFontPadding="false" android:accessibilityLiveRegion="polite"/>
 
 
         <View
@@ -191,7 +191,7 @@
         android:id="@+id/button_history_new_analysis"
         style="@style/Widget.MedAlerta.Button.Primary"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:minHeight="56dp"
         android:layout_marginTop="12dp"
         android:text="@string/med_ui_nova_analise"
@@ -199,7 +199,7 @@
         android:fontFamily="@font/inter_semibold"
         android:textAllCaps="false"
         app:backgroundTint="@color/med_button_background"
-        app:cornerRadius="6dp"/>
+        app:cornerRadius="6dp" android:singleLine="false"/>
 
 
         

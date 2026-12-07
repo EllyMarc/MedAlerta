@@ -79,26 +79,26 @@
             android:id="@+id/button_new_analysis"
             style="@style/Widget.MedAlerta.Button.Primary"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/med_ui_nova_analise"
             android:textColor="@color/med_button_text"
             android:fontFamily="@font/inter_semibold"
             app:backgroundTint="@color/med_button_background"
-            app:cornerRadius="6dp"/>
+            app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_history"
             style="@style/Widget.MedAlerta.Button.Secondary"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:layout_marginTop="12dp"
             android:text="@string/med_ui_ver_historico"
             android:textColor="@color/med_primary"
             android:fontFamily="@font/inter_semibold"
             app:backgroundTint="@color/med_soft"
-            app:cornerRadius="6dp"/>
+            app:cornerRadius="6dp" android:singleLine="false"/>
 
         <View
             android:layout_width="match_parent"

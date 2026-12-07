@@ -20,9 +20,9 @@
         
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal" android:minHeight="56dp">
 
         <TextView
             android:id="@+id/result_back"
@@ -197,7 +197,7 @@
         android:id="@+id/button_return_results"
         style="@style/Widget.MedAlerta.Button.Secondary"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
@@ -205,7 +205,7 @@
         android:text="@string/med_ui_voltar_aos_resultados"
         android:textColor="@color/med_primary"
         app:backgroundTint="@color/med_soft"
-        app:cornerRadius="6dp"/>
+        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
 
 
     </LinearLayout>

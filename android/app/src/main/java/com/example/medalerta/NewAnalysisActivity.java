@@ -512,11 +512,11 @@ public class NewAnalysisActivity extends AppCompatActivity {
             );
         }
 
-        ViewGroup.LayoutParams params =
-                actionSpacing.getLayoutParams();
-
-        params.height = dp(searching ? 0 : (count == 0 ? 175 : 80));
-
+        // MEDALERTA_ADAPTIVE_SPACING_V1
+        android.widget.LinearLayout.LayoutParams params =
+                (android.widget.LinearLayout.LayoutParams) actionSpacing.getLayoutParams();
+        params.height = dp(searching ? 0 : 24);
+        params.weight = searching ? 0f : 1f;
         actionSpacing.setLayoutParams(params);
     }
 

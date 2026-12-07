@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:text="@string/med_ui_symbol_7bb37df5cb"
             android:textSize="22sp"
-            android:textColor="@color/med_primary"/>
+            android:textColor="@color/med_primary" android:importantForAccessibility="no"/>
 
     </LinearLayout>
 

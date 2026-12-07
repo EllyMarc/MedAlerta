@@ -20,9 +20,9 @@
         
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal" android:minHeight="56dp">
 
         <TextView
             android:id="@+id/result_back"
@@ -94,10 +94,10 @@
 
 <LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="wrap_content"
     android:layout_marginTop="12dp"
     android:orientation="horizontal"
-    android:gravity="center_vertical">
+    android:gravity="center_vertical" android:minHeight="64dp">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -237,7 +237,7 @@
         android:id="@+id/button_save_history"
         style="@style/Widget.MedAlerta.Button.Primary"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
@@ -245,13 +245,13 @@
         android:text="@string/med_ui_salvar_no_historico"
         android:textColor="@color/med_button_text"
         app:backgroundTint="@color/med_button_background"
-        app:cornerRadius="6dp"/>
+        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_edit_selection"
         style="@style/Widget.MedAlerta.Button.Secondary"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
@@ -259,13 +259,13 @@
         android:text="@string/med_ui_editar_medicamentos"
         android:textColor="@color/med_primary"
         app:backgroundTint="@color/med_soft"
-        app:cornerRadius="6dp"/>
+        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_restart_analysis"
         style="@style/Widget.MedAlerta.Button.Secondary"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/inter_semibold"
         android:textSize="16sp"
@@ -273,7 +273,7 @@
         android:text="@string/med_ui_nova_analise"
         android:textColor="@color/med_primary"
         app:backgroundTint="@color/med_soft"
-        app:cornerRadius="6dp"/>
+        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
 
     <TextView
         
