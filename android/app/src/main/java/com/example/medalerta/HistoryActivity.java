@@ -1,5 +1,7 @@
 package com.example.medalerta;
 
+import com.example.medalerta.demo.DemoHistoryStore;
+
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -191,10 +193,7 @@ public class HistoryActivity extends AppCompatActivity {
 
         records.clear();
 
-        getSharedPreferences(
-                AnalysisActivity.HISTORY_PREFS,
-                MODE_PRIVATE
-        ).getAll().forEach((key, value) -> {
+        DemoHistoryStore.preferences(this).getAll().forEach((key, value) -> {
 
             if (!(value instanceof String)) {
                 return;

@@ -1,5 +1,9 @@
 package com.example.medalerta;
 
+import com.example.medalerta.demo.DemoHistoryStore;
+
+import com.example.medalerta.demo.DemoAnalysisRules;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -30,7 +34,7 @@ public class AnalysisActivity extends AppCompatActivity {
             "selected_medications";
 
     public static final String HISTORY_PREFS =
-            "medalerta_demo_history";
+            DemoHistoryStore.PREFS_NAME;
 
     private final Handler handler =
             new Handler(Looper.getMainLooper());
@@ -72,9 +76,7 @@ public class AnalysisActivity extends AppCompatActivity {
         if (received != null) {
             for (String id : received) {
 
-                if (("A".equals(id)
-                        || "B".equals(id)
-                        || "C".equals(id))
+                if ((DemoAnalysisRules.isSupportedMedication(id))
                         && !medicationIds.contains(id)) {
 
                     medicationIds.add(id);
@@ -120,9 +122,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
                     String id = storedIds.getString(i);
 
-                    if (("A".equals(id)
-                            || "B".equals(id)
-                            || "C".equals(id))
+                    if ((DemoAnalysisRules.isSupportedMedication(id))
                             && !medicationIds.contains(id)) {
 
                         medicationIds.add(id);
@@ -161,9 +161,7 @@ public class AnalysisActivity extends AppCompatActivity {
         }
 
         // Regra exclusivamente fictícia
-        hasInteraction =
-                medicationIds.contains("A")
-                && medicationIds.contains("B");
+        hasInteraction = DemoAnalysisRules.hasRegisteredInteraction(medicationIds);
 
         analysisId = UUID.randomUUID().toString();
 
@@ -493,9 +491,7 @@ public class AnalysisActivity extends AppCompatActivity {
 
     private SharedPreferences history() {
 
-        return getSharedPreferences(
-                HISTORY_PREFS, MODE_PRIVATE
-        );
+        return DemoHistoryStore.preferences(this);
     }
 
     private void saveResult() {
