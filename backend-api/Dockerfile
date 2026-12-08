@@ -2,12 +2,12 @@ FROM eclipse-temurin:21-jdk AS build
 
 WORKDIR /app
 
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
+COPY backend-api/.mvn/ .mvn/
+COPY backend-api/mvnw backend-api/pom.xml ./
 
 RUN chmod +x mvnw
 
-COPY src ./src
+COPY backend-api/src ./src
 
 RUN ./mvnw clean package -DskipTests
 

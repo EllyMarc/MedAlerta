@@ -3,7 +3,7 @@ package com.medalerta.medalerta_api.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "INTERACOES")
+@Table(name = "interacoes")
 public class Interacao {
 
     @Id
