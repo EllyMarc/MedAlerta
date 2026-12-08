@@ -3,7 +3,7 @@
 --
 -- Fontes das interações: Drugs.com (92 interações, consulta em 03/12/2026) e
 -- Bulas de dipirona e nimesulida (6 interações, gravidade provisória).
--- Essas interações ainda não foi validado por profissional de saúde.
+-- Essas interações ainda não foram validadas por um estudante/profissional de saúde.
 --
 -- Observaação: em INTERACOES o principio_a é sempre o menor id (a < b), então a API
 -- precisa buscar o par nas duas ordens.
