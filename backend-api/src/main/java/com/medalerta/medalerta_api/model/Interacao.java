@@ -22,7 +22,7 @@ public class Interacao {
     @Column(nullable = false)
     private String gravidade;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String descricao;
 
     public Long getInterId() {
