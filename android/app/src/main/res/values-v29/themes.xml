@@ -1,0 +1,12 @@
+<resources>
+
+    <style name="Theme.MedAlerta"
+        parent="Base.Theme.MedAlerta">
+
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="android:forceDarkAllowed">false</item>
+
+    </style>
+
+</resources>
