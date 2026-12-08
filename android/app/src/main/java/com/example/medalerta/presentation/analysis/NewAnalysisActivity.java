@@ -1,116 +1,72 @@
 package com.example.medalerta.presentation.analysis;
-import com.example.medalerta.R;
-import com.example.medalerta.presentation.components.InlineNoticeView;
-import com.example.medalerta.presentation.results.AnalysisActivity;
 
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.EditText;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.core.os.BundleCompat;
 
-import com.google.android.material.button.MaterialButton;
+import com.example.medalerta.R;
+import com.example.medalerta.data.demo.DemoData;
+import com.example.medalerta.databinding.ActivityNewAnalysisBinding;
+import com.example.medalerta.presentation.ScreenInsets;
+import com.example.medalerta.presentation.components.MedicationRowView;
+import com.example.medalerta.presentation.results.AnalysisResultsActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 public class NewAnalysisActivity extends AppCompatActivity {
-    private NewAnalysisViewModel vm;
+    private ActivityNewAnalysisBinding binding;
 
+    private DemoData demoData;
+    private List<MedicationOption> matches = Collections.emptyList();
+    private final Map<String, MedicationOption> selected = new LinkedHashMap<>();
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
 
-    private static class DemoMedication {
-
-        final String id;
-        final String name;
-        final String activeIngredient;
-
-        DemoMedication(String id, String name, String activeIngredient) {
-            this.id = id;
-            this.name = name;
-            this.activeIngredient = activeIngredient;
-        }
-    }
-
-    // Catálogo exclusivamente demonstrativo
-    private final List<DemoMedication> catalog = Arrays.asList(
-        new DemoMedication("A", "Medicamento A", "Princípio ativo A"),
-        new DemoMedication("B", "Medicamento B", "Princípio ativo B"),
-        new DemoMedication("C", "Medicamento C", "Princípio ativo C")
-    );
-
-    private final Map<String, DemoMedication> selected =
-            new LinkedHashMap<>();
-
-    private EditText inputSearch;
-
-    private LinearLayout resultsContainer;
-    private LinearLayout selectedContainer;
-
-    private TextView selectedCount;
-    private TextView analysisHint;
-
-    private MaterialButton analyzeButton;
-
-    private View resultsSection;
-    private View emptySelection;
-    private View selectAbove;
-    private View noResults;
-    private View demoNotice;
-    private View actionSpacing;
-    private View instruction;
-
-    // MEDALERTA_STATES_V1
-    private final android.os.Handler searchHandler =
-            new android.os.Handler(android.os.Looper.getMainLooper());
     private boolean searchPending;
+    private boolean searchFailed;
+    private String duplicateMessage = "";
+    private String nextAnalysisFailure = "";
+    private AlertDialog discardDialog;
 
-
-
-    private View confirmation;
-    private final Runnable completeSearch = () -> {
-        searchPending = false;
-        render();
-    };
+    private final Runnable completeSearch = () -> requestSearch(query());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
-        vm = new androidx.lifecycle.ViewModelProvider(this).get(NewAnalysisViewModel.class);
+        binding = ActivityNewAnalysisBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        ScreenInsets.apply(this, true);
 
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        demoData = new DemoData(this);
 
-        setContentView(R.layout.activity_new_analysis);
-
-        initializeViews();
-        applyInsets();
-
+        binding.etSearch.setSaveEnabled(false);
         if (savedInstanceState != null) {
             restoreSelection(savedInstanceState);
         }
 
-        configureEvents();
-        if (savedInstanceState != null) {
-            vm.searchFailed = savedInstanceState.getBoolean("search_failed");
-            vm.nextAnalysisFailure = savedInstanceState.getString("next_failure", "");
-            vm.duplicateMessage = savedInstanceState.getString("duplicate_message", "");
+        configureNotices();
+        configureActions();
+        if (searchPending) {
+            searchHandler.postDelayed(completeSearch, 450);
         }
         render();
         if (savedInstanceState != null && savedInstanceState.getBoolean("confirming")) {
@@ -118,529 +74,333 @@ public class NewAnalysisActivity extends AppCompatActivity {
         }
     }
 
-    private void initializeViews() {
+    private void configureNotices() {
+        binding.noticeDemo.setNotice(
+                getText(R.string.med_demo_catalog_title),
+                getText(R.string.med_demo_catalog_message));
+        binding.noticeSearchError.setNotice(
+                getText(R.string.med_search_error_title),
+                getText(R.string.med_search_error_message));
+    }
 
-        inputSearch = findViewById(R.id.inputSearch);
+    private void configureActions() {
+        binding.tvBack.setOnClickListener(v -> requestExit());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                requestExit();
+            }
+        });
 
-        resultsContainer =
-                findViewById(R.id.search_results_container);
+        binding.etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
 
-        selectedContainer =
-                findViewById(R.id.selected_container);
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+                scheduleSearch();
+            }
 
-        selectedCount =
-                findViewById(R.id.text_selected_count);
+            @Override
+            public void afterTextChanged(Editable text) {}
+        });
 
-        analysisHint =
-                findViewById(R.id.text_analysis_hint);
-
-        analyzeButton =
-                findViewById(R.id.button_analyze);
-
-        resultsSection =
-                findViewById(R.id.search_results_section);
-
-        emptySelection =
-                findViewById(R.id.empty_selection);
-
-        selectAbove =
-                findViewById(R.id.text_select_above);
-
-        noResults =
-                findViewById(R.id.text_no_results);
-
-        demoNotice =
-                findViewById(R.id.demo_notice);
-
-        actionSpacing =
-                findViewById(R.id.action_spacing);
-
-        instruction =
-                findViewById(R.id.text_instruction);
-
-        inputSearch.setSaveEnabled(false);
-
-        TextView noticeTitle =
-                demoNotice.findViewById(R.id.textNoticeTitle);
-
-        TextView noticeMessage =
-                demoNotice.findViewById(R.id.textNoticeMessage);
-
-        noticeTitle.setText(getString(R.string.med_java_dados_de_demonstracao_13e24eae78));
-        noticeMessage.setText(getString(R.string.med_java_nomes_e_principios_ativos_ficticios_f94aaab1c1));
-        setInlineNotice(R.id.search_error_notice,
-                "Não foi possível pesquisar",
-                "Verifique a conexão e tente novamente. A pesquisa não foi concluída.");
-        findViewById(R.id.button_retry_search).setOnClickListener(v -> scheduleSearch());
-        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
-            findViewById(R.id.selection_title).setOnLongClickListener(v -> {
+        binding.btnRetry.setOnClickListener(v -> scheduleSearch());
+        binding.btnAnalyze.setOnClickListener(v -> openResults());
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            binding.tvSelectionTitle.setOnLongClickListener(v -> {
                 showDebugMenu();
                 return true;
             });
         }
     }
 
-    private void configureEvents() {
-
-        findViewById(R.id.button_back)
-                .setOnClickListener(v -> requestExit());
-
-        getOnBackPressedDispatcher().addCallback(
-                this,
-                new OnBackPressedCallback(true) {
-                    @Override
-                    public void handleOnBackPressed() {
-                        requestExit();
-                    }
-                }
-        );
-
-        inputSearch.addTextChangedListener(new TextWatcher() {
-
-            @Override
-            public void beforeTextChanged(
-                    CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(
-                    CharSequence s, int start, int before, int count) {
-
-                scheduleSearch();
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-
-        analyzeButton.setOnClickListener(v -> {
-
-            if (selected.size() < 2 || searchPending || vm.searchFailed) {
-                return;
-            }
-
-            ArrayList<String> ids = new ArrayList<>();
-
-            for (DemoMedication medication : selected.values()) {
-                ids.add(medication.id);
-            }
-
-            android.content.Intent intent =
-                    new android.content.Intent(
-                            this,
-                            AnalysisActivity.class
-                    );
-
-            intent.putStringArrayListExtra(
-                    AnalysisActivity.EXTRA_MEDICATIONS,
-                    ids
-            );
-
-            if (!vm.nextAnalysisFailure.isEmpty()) {
-                intent.putExtra(AnalysisActivity.EXTRA_DEMO_FAILURE, vm.nextAnalysisFailure);
-                vm.nextAnalysisFailure = "";
-            }
-            startActivity(intent);
-        });
+    private void openResults() {
+        if (selected.size() < 2 || searchPending || searchFailed) {
+            return;
+        }
+        ArrayList<String> ids = selectedIds();
+        Intent intent = new Intent(this, AnalysisResultsActivity.class);
+        intent.putStringArrayListExtra(AnalysisResultsActivity.EXTRA_MEDICATIONS, ids);
+        if (!nextAnalysisFailure.isEmpty()) {
+            intent.putExtra(AnalysisResultsActivity.EXTRA_DEMO_FAILURE, nextAnalysisFailure);
+            nextAnalysisFailure = "";
+        }
+        startActivity(intent);
     }
 
-    private void render() {
-
-        renderSearchResults();
-        renderSelected();
-        renderAnalysisState();
-    }
-
-    private void setInlineNotice(int id, String title, String message) {
-        InlineNoticeView notice = findViewById(id);
-        notice.setNotice(title, message);
+    private ArrayList<String> selectedIds() {
+        ArrayList<String> ids = new ArrayList<>();
+        for (MedicationOption medication : selected.values()) {
+            ids.add(medication.id);
+        }
+        return ids;
     }
 
     private void scheduleSearch() {
         searchHandler.removeCallbacks(completeSearch);
-        vm.searchFailed = false;
-        vm.duplicateMessage = "";
-        searchPending = !inputSearch.getText().toString().trim().isEmpty();
+        searchFailed = false;
+        matches = Collections.emptyList();
+        duplicateMessage = "";
+        searchPending = !query().isEmpty();
         render();
-        if (searchPending) searchHandler.postDelayed(completeSearch, 450);
+        if (searchPending) {
+            searchHandler.postDelayed(completeSearch, 450);
+        }
+    }
+
+    private void requestSearch(String term) {
+        showSearchResults(term, demoData.search(term, selected.values()));
+    }
+
+    private void showSearchResults(String term, List<MedicationOption> medications) {
+        if (!term.equals(query())) {
+            return;
+        }
+        matches = medications;
+        searchPending = false;
+        searchFailed = false;
+        render();
+    }
+
+    private void showSearchError(String term) {
+        if (!term.equals(query())) {
+            return;
+        }
+        matches = Collections.emptyList();
+        searchPending = false;
+        searchFailed = true;
+        duplicateMessage = "";
+        render();
+    }
+
+    private void updateSelection() {
+        duplicateMessage = "";
+        if (!query().isEmpty() && !searchPending && !searchFailed) {
+            // A lista fictícia depende da seleção para exibir a amostra A2.
+            requestSearch(query());
+        } else {
+            render();
+        }
+    }
+
+    private String query() {
+        return binding.etSearch.getText().toString().trim();
+    }
+
+    private void render() {
+        String query = query();
+        boolean searching = !query.isEmpty();
+        int count = selected.size();
+
+        renderSearchResults(query);
+        renderSelected(searching, count);
+
+        binding.btnAnalyze.setEnabled(count >= 2 && !searchPending && !searchFailed);
+        binding.tvInstruction.setVisibility(!searching && count == 0 ? View.VISIBLE : View.GONE);
+        binding.noticeDemo.setVisibility(!searching && count > 0 ? View.VISIBLE : View.GONE);
+        binding.tvAnalysisHint.setText(count >= 2
+                ? R.string.med_compare_ingredients
+                : R.string.med_minimum_ingredients);
+        LinearLayout.LayoutParams spacing =
+                (LinearLayout.LayoutParams) binding.viewActionSpacer.getLayoutParams();
+        spacing.height = searching ? 0 : dp(24);
+        spacing.weight = searching ? 0 : 1;
+        binding.viewActionSpacer.setLayoutParams(spacing);
+    }
+
+    private void renderSearchResults(String query) {
+        boolean searching = !query.isEmpty();
+        binding.llSearchResults.setVisibility(searching ? View.VISIBLE : View.GONE);
+        binding.llSearchMatches.removeAllViews();
+
+        binding.llSearchLoading.setVisibility(searchPending ? View.VISIBLE : View.GONE);
+        binding.llSearchError.setVisibility(searchFailed ? View.VISIBLE : View.GONE);
+        if (!searching || searchPending || searchFailed) {
+            binding.tvSearchResults.setVisibility(View.GONE);
+            binding.llNoResults.setVisibility(View.GONE);
+            binding.llDuplicateWarning.setVisibility(View.GONE);
+            return;
+        }
+
+        for (MedicationOption medication : matches) {
+            addMedicationRow(binding.llSearchMatches, medication, false);
+        }
+
+        boolean hasMatches = !matches.isEmpty();
+        binding.tvSearchResults.setVisibility(hasMatches ? View.VISIBLE : View.GONE);
+        binding.llNoResults.setVisibility(hasMatches ? View.GONE : View.VISIBLE);
+        binding.llDuplicateWarning.setVisibility(duplicateMessage.isEmpty() ? View.GONE : View.VISIBLE);
+        if (!duplicateMessage.isEmpty()) {
+            binding.noticeDuplicate.setNotice(
+                    getText(R.string.med_duplicate_medication_title),
+                    duplicateMessage);
+        }
+    }
+
+    private void renderSelected(boolean searching, int count) {
+        boolean empty = count == 0;
+        binding.llEmptySelection.setVisibility(empty && !searching ? View.VISIBLE : View.GONE);
+        binding.tvSelectAbove.setVisibility(
+                empty && searching && !searchPending && !searchFailed ? View.VISIBLE : View.GONE);
+
+        if (!searching && empty) {
+            binding.tvSelectedCount.setText(R.string.med_ui_selecionados_0);
+            binding.tvSelectedCount.setTextSize(18);
+            binding.tvSelectedCount.setTextColor(ContextCompat.getColor(this, R.color.med_ink));
+        } else {
+            binding.tvSelectedCount.setText(empty
+                    ? getText(R.string.med_selected_count_empty)
+                    : getResources().getQuantityString(R.plurals.med_selected_count, count, count));
+            binding.tvSelectedCount.setTextSize(12);
+            binding.tvSelectedCount.setTextColor(ContextCompat.getColor(this, R.color.med_teal));
+        }
+
+        binding.llSelectedMedications.removeAllViews();
+        for (MedicationOption medication : selected.values()) {
+            addMedicationRow(binding.llSelectedMedications, medication, true);
+        }
+    }
+
+    private void addMedicationRow(LinearLayout container, MedicationOption medication, boolean removal) {
+        MedicationRowView row = new MedicationRowView(this);
+        row.setMedication(medication.name, medication.ingredient);
+        MedicationOption existing = selected.get(medication.ingredientId);
+
+        if (removal) {
+            row.setAction("−", getString(R.string.med_remove_medication, medication.name), v -> {
+                selected.remove(medication.ingredientId);
+                updateSelection();
+            });
+        } else if (existing != null && existing.id.equals(medication.id)) {
+            row.setAction("✓", getString(R.string.med_medication_already_selected, medication.name), v ->
+                    Toast.makeText(this, R.string.med_ingredient_already_selected,
+                            Toast.LENGTH_SHORT).show());
+        } else {
+            row.setAction("+", getString(R.string.med_add_medication, medication.name), v -> {
+                if (selected.putIfAbsent(medication.ingredientId, medication) != null) {
+                    duplicateMessage = getString(R.string.med_duplicate_medication_message,
+                            medication.name, medication.ingredient);
+                    render();
+                } else {
+                    updateSelection();
+                }
+            });
+        }
+
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rowParams.topMargin = dp(12);
+        container.addView(row, rowParams);
     }
 
     private void showDebugMenu() {
-        String[] options = {"Erro na pesquisa", "Falha de conexão na análise",
-                "Serviço indisponível na análise", "Resposta inválida na análise",
-                "Cancelar simulação"};
         new MaterialAlertDialogBuilder(this)
-                .setTitle(getString(R.string.med_java_testes_somente_debug_68c7256f66))
-                .setItems(options, (dialog, which) -> {
-                    if (which == 0) {
-                        if (inputSearch.getText().toString().trim().isEmpty()) {
-                            inputSearch.setText(getString(R.string.med_java_medicamento_04e6c81452));
-                        }
-                        searchHandler.removeCallbacks(completeSearch);
-                        searchPending = false;
-                        vm.searchFailed = true;
-                        vm.duplicateMessage = "";
-                        render();
-                    } else if (which == 4) {
-                        vm.nextAnalysisFailure = "";
-                        scheduleSearch();
-                    } else {
-                        vm.nextAnalysisFailure = new String[]{"", "connection", "service", "invalid"}[which];
-                        Toast.makeText(this, getString(R.string.med_java_proxima_analise_falha_simulada_26050c8104), Toast.LENGTH_SHORT).show();
+                .setTitle(R.string.med_debug_title)
+                .setItems(R.array.med_debug_options, (dialog, which) -> {
+                    switch (which) {
+                        case 0:
+                            simulateSearchError();
+                            break;
+                        case 1:
+                            simulateAnalysisError("connection");
+                            break;
+                        case 2:
+                            simulateAnalysisError("service");
+                            break;
+                        case 3:
+                            simulateAnalysisError("invalid");
+                            break;
+                        case 4:
+                            nextAnalysisFailure = "";
+                            scheduleSearch();
+                            break;
+                        default:
+                            break;
                     }
-                }).show();
+                })
+                .show();
     }
 
-    private void renderSearchResults() {
-
-        String query = inputSearch.getText()
-                .toString()
-                .trim()
-                .toLowerCase(Locale.ROOT);
-
-        resultsContainer.removeAllViews();
-        View loading = findViewById(R.id.search_loading);
-        View error = findViewById(R.id.search_error);
-        View label = findViewById(R.id.search_results_label);
-        View warning = findViewById(R.id.duplicate_warning);
-        loading.setVisibility(View.GONE);
-        error.setVisibility(View.GONE);
-        label.setVisibility(View.GONE);
-        warning.setVisibility(View.GONE);
-        noResults.setVisibility(View.GONE);
-
-        if (query.isEmpty()) {
-            resultsSection.setVisibility(View.GONE);
-            noResults.setVisibility(View.GONE);
-            return;
+    private void simulateSearchError() {
+        if (query().isEmpty()) {
+            binding.etSearch.setText(R.string.med_debug_search_query);
         }
-
-        resultsSection.setVisibility(View.VISIBLE);
-        if (searchPending || vm.searchFailed) {
-            (searchPending ? loading : error).setVisibility(View.VISIBLE);
-            return;
-        }
-        int matches = 0;
-
-        for (DemoMedication medication : catalog) {
-
-            String searchable =
-                    medication.name + " " + medication.activeIngredient;
-
-            if (searchable.toLowerCase(Locale.ROOT).contains(query)) {
-
-                addMedicationRow(resultsContainer, medication, false);
-
-                matches++;
-            }
-        }
-
-        // A2 é uma amostra de duplicidade, oferecida depois da seleção de A.
-        if (selected.containsKey("Princípio ativo A") && !query.isEmpty()
-                && "medicamento a2 princípio ativo a".contains(query)) {
-            addMedicationRow(resultsContainer,
-                    new DemoMedication("A2", "Medicamento A2", "Princípio ativo A"), false);
-            matches++;
-        }
-        label.setVisibility(matches > 0 ? View.VISIBLE : View.GONE);
-        noResults.setVisibility(matches == 0 ? View.VISIBLE : View.GONE);
-        if (!vm.duplicateMessage.isEmpty()) {
-            setInlineNotice(R.id.duplicate_notice, "Princípio ativo já selecionado", vm.duplicateMessage);
-            warning.setVisibility(View.VISIBLE);
-        }
+        searchHandler.removeCallbacks(completeSearch);
+        showSearchError(query());
     }
 
-    private void renderSelected() {
-
-        selectedContainer.removeAllViews();
-
-        boolean searching = !inputSearch.getText()
-                .toString().trim().isEmpty();
-
-        int count = selected.size();
-
-        if (!searching && count == 0) {
-
-            selectedCount.setText(getString(R.string.med_ui_selecionados_0));
-            selectedCount.setTextSize(18);
-
-            selectedCount.setTextColor(
-                    ContextCompat.getColor(this, R.color.med_ink));
-
-        } else {
-
-            String label = "SELECIONADOS · " + count;
-
-            if (count > 0) {
-                label += count == 1
-                        ? " MEDICAMENTO"
-                        : " MEDICAMENTOS";
-            }
-
-            selectedCount.setText(label);
-            selectedCount.setTextSize(12);
-
-            selectedCount.setTextColor(
-                    ContextCompat.getColor(this, R.color.med_teal));
-        }
-
-        emptySelection.setVisibility(
-                count == 0 && !searching
-                        ? View.VISIBLE : View.GONE
-        );
-
-        selectAbove.setVisibility(
-                count == 0 && searching && !searchPending && !vm.searchFailed
-                        ? View.VISIBLE : View.GONE
-        );
-
-        for (DemoMedication medication : selected.values()) {
-
-            addMedicationRow(selectedContainer, medication, true);
-        }
-    }
-
-    private void addMedicationRow(
-            LinearLayout container,
-            DemoMedication medication,
-            boolean removalMode) {
-
-        View row = getLayoutInflater().inflate(
-                R.layout.component_medication_row,
-                container,
-                false
-        );
-
-        TextView name =
-                row.findViewById(R.id.textMedicationName);
-
-        TextView active =
-                row.findViewById(R.id.textActiveIngredient);
-
-        MaterialButton action =
-                row.findViewById(R.id.buttonAddMedication);
-
-        name.setText(medication.name);
-        active.setText(medication.activeIngredient);
-
-        boolean alreadySelected =
-                selected.containsKey(medication.activeIngredient);
-
-        if (removalMode) {
-
-            action.setText("−");
-            action.setContentDescription(
-                    getString(R.string.med_java_remover_1_s_6e37403703, String.valueOf(medication.name)));
-
-            action.setOnClickListener(v -> {
-
-                selected.remove(medication.activeIngredient);
-                vm.duplicateMessage = "";
-                render();
-            });
-
-        } else if ("A2".equals(medication.id)) {
-            action.setText("+");
-            action.setContentDescription(getString(R.string.med_java_adicionar_medicamento_a2_d33e6460bc));
-            action.setOnClickListener(v -> {
-                vm.duplicateMessage = "O medicamento A2 contém o mesmo princípio ativo A. Selecione um princípio ativo distinto.";
-                render();
-            });
-        } else if (alreadySelected) {
-
-            action.setText("✓");
-            action.setContentDescription(
-                    medication.name + " já selecionado");
-
-            action.setOnClickListener(v ->
-                    Toast.makeText(
-                            this,
-                            getString(R.string.med_java_principio_ativo_ja_selecionado_009f5743e7),
-                            Toast.LENGTH_SHORT
-                    ).show()
-            );
-
-        } else {
-
-            action.setText("+");
-            action.setContentDescription(
-                    getString(R.string.med_java_adicionar_1_s_e2d524ea4f, String.valueOf(medication.name)));
-
-            action.setOnClickListener(v -> {
-
-                selected.putIfAbsent(
-                        medication.activeIngredient,
-                        medication
-                );
-
-                render();
-            });
-        }
-
-        container.addView(row);
-
-        LinearLayout.LayoutParams params =
-                (LinearLayout.LayoutParams) row.getLayoutParams();
-
-        params.topMargin = dp(12);
-        row.setLayoutParams(params);
-    }
-
-    private void renderAnalysisState() {
-
-        int count = selected.size();
-
-        boolean searching = !inputSearch.getText()
-                .toString().trim().isEmpty();
-
-        analyzeButton.setEnabled(count >= 2 && !searchPending && !vm.searchFailed);
-
-        instruction.setVisibility(
-                !searching && count == 0
-                        ? View.VISIBLE : View.GONE
-        );
-
-        demoNotice.setVisibility(
-                !searching && count > 0
-                        ? View.VISIBLE : View.GONE
-        );
-
-        if (count >= 2) {
-
-            analysisHint.setText(
-                getString(R.string.med_java_a_consulta_compara_os_principios_at_92891154e5)
-            );
-
-        } else {
-
-            analysisHint.setText(
-                getString(R.string.med_java_selecione_pelo_menos_dois_principio_046dbeb190)
-            );
-        }
-
-        // MEDALERTA_ADAPTIVE_SPACING_V1
-        android.widget.LinearLayout.LayoutParams params =
-                (android.widget.LinearLayout.LayoutParams) actionSpacing.getLayoutParams();
-        params.height = dp(searching ? 0 : 24);
-        params.weight = searching ? 0f : 1f;
-        actionSpacing.setLayoutParams(params);
+    private void simulateAnalysisError(String failure) {
+        nextAnalysisFailure = failure;
+        Toast.makeText(this, R.string.med_debug_next_analysis_failure,
+                Toast.LENGTH_SHORT).show();
     }
 
     private void requestExit() {
-        if (confirmation != null) {
-            closeConfirmation();
-            return;
-        }
         if (selected.isEmpty()) {
             finish();
             return;
         }
-        android.view.inputmethod.InputMethodManager keyboard =
-                (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-        if (keyboard != null) keyboard.hideSoftInputFromWindow(inputSearch.getWindowToken(), 0);
-        android.widget.FrameLayout content = findViewById(android.R.id.content);
-        View selectionScreen = content.getChildAt(0);
-        confirmation = getLayoutInflater().inflate(R.layout.activity_discard_selection, content, false);
-        selectionScreen.setVisibility(View.GONE);
-        content.addView(confirmation, new android.widget.FrameLayout.LayoutParams(-1, -1));
-        confirmation.findViewById(R.id.discard_back).setOnClickListener(v -> closeConfirmation());
-        confirmation.findViewById(R.id.button_continue_selection).setOnClickListener(v -> closeConfirmation());
-        confirmation.findViewById(R.id.button_confirm_discard).setOnClickListener(v -> finish());
-    }
 
-    private void closeConfirmation() {
-        if (confirmation == null) return;
-        android.widget.FrameLayout content = findViewById(android.R.id.content);
-        content.removeView(confirmation);
-        confirmation = null;
-        content.getChildAt(0).setVisibility(View.VISIBLE);
-    }
-
-    @Override
-    protected void onDestroy() {
-        searchHandler.removeCallbacksAndMessages(null);
-        super.onDestroy();
+        InputMethodManager keyboard = getSystemService(InputMethodManager.class);
+        if (keyboard != null) {
+            keyboard.hideSoftInputFromWindow(binding.etSearch.getWindowToken(), 0);
+        }
+        discardDialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.med_ui_descartar_selecao)
+                .setMessage(R.string.med_ui_os_medicamentos_desta_consulta_serao_removido)
+                .setNegativeButton(R.string.med_ui_continuar_selecao, null)
+                .setPositiveButton(R.string.med_ui_descartar_selecao_4a22546b3b, (dialog, which) -> finish())
+                .setOnDismissListener(dialog -> discardDialog = null)
+                .show();
     }
 
     private void restoreSelection(Bundle state) {
-
-        ArrayList<String> ids =
-                state.getStringArrayList("selected_ids");
-
-        if (ids != null) {
-
-            for (String id : ids) {
-                for (DemoMedication medication : catalog) {
-
-                    if (medication.id.equals(id)) {
-
-                        selected.put(
-                                medication.activeIngredient,
-                                medication
-                        );
-                    }
-                }
+        MedicationOption[] medications = BundleCompat.getSerializable(
+                state, "selected_medications", MedicationOption[].class);
+        if (medications != null) {
+            for (MedicationOption medication : medications) {
+                selected.put(medication.ingredientId, medication);
             }
         }
 
-        inputSearch.setText(state.getString("query", ""));
+        binding.etSearch.setText(state.getString("query", ""));
+        MedicationOption[] restoredMatches = BundleCompat.getSerializable(
+                state, "search_matches", MedicationOption[].class);
+        if (restoredMatches != null) {
+            matches = Arrays.asList(restoredMatches);
+        }
+        searchPending = state.getBoolean("search_pending");
+        searchFailed = state.getBoolean("search_failed");
+        duplicateMessage = state.getString("duplicate_message", "");
+        nextAnalysisFailure = state.getString("next_failure", "");
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
-
-        ArrayList<String> ids = new ArrayList<>();
-
-        for (DemoMedication medication : selected.values()) {
-            ids.add(medication.id);
-        }
-
-        outState.putStringArrayList("selected_ids", ids);
-
-        outState.putString(
-                "query",
-                inputSearch.getText().toString()
-        );
-
-        outState.putBoolean("search_failed", vm.searchFailed);
-        outState.putString("next_failure", vm.nextAnalysisFailure);
-        outState.putString("duplicate_message", vm.duplicateMessage);
-        outState.putBoolean("confirming", confirmation != null);
+        outState.putSerializable("selected_medications",
+                selected.values().toArray(new MedicationOption[0]));
+        outState.putSerializable("search_matches", matches.toArray(new MedicationOption[0]));
+        outState.putString("query", binding.etSearch.getText().toString());
+        outState.putBoolean("search_pending", searchPending);
+        outState.putBoolean("search_failed", searchFailed);
+        outState.putString("duplicate_message", duplicateMessage);
+        outState.putString("next_failure", nextAnalysisFailure);
+        outState.putBoolean("confirming", discardDialog != null);
         super.onSaveInstanceState(outState);
     }
 
-    private int dp(float value) {
-
-        return Math.round(
-                value * getResources().getDisplayMetrics().density
-        );
+    @Override
+    protected void onDestroy() {
+        searchHandler.removeCallbacks(completeSearch);
+        if (discardDialog != null) {
+            discardDialog.dismiss();
+        }
+        super.onDestroy();
     }
 
-    private void applyInsets() {
-
-        View root = findViewById(android.R.id.content);
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                root,
-                (view, windowInsets) -> {
-
-                    Insets insets = windowInsets.getInsets(
-                        WindowInsetsCompat.Type.systemBars()
-                        | WindowInsetsCompat.Type.displayCutout()
-                    );
-
-                    view.setPadding(
-                        insets.left,
-                        insets.top,
-                        insets.right,
-                        insets.bottom
-                    );
-
-                    return windowInsets;
-                }
-        );
-
-        ViewCompat.requestApplyInsets(root);
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
+
 }

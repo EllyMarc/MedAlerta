@@ -6,6 +6,7 @@
 
         <!-- Identidade visual -->
         <item name="colorPrimary">@color/med_primary</item>
+        <item name="medicationRowButtonStyle">@style/Widget.MedAlerta.Button.MedicationRow</item>
         <item name="colorOnPrimary">@color/med_white</item>
 
         <item name="colorSecondary">@color/med_teal</item>

@@ -2,12 +2,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sv_results"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     android:fillViewport="true"
     tools:theme="@style/Theme.MedAlerta">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,277 +15,404 @@
         android:paddingEnd="24dp"
         android:paddingTop="24dp"
         android:paddingBottom="20dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:minHeight="56dp">
+            <TextView
+                android:id="@+id/tv_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="@string/med_ui_symbol"
+                android:textSize="28sp"
+                android:textColor="@color/med_primary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/med_ui_voltar" />
 
-        
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal" android:minHeight="56dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="@string/med_ui_resultados"
+                android:textSize="18sp"
+                android:includeFontPadding="false"
+                android:textColor="@color/med_ink"
+                android:id="@+id/tv_results_header" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:id="@+id/view_loading_spacer"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
 
         <TextView
-            android:id="@+id/result_back"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:gravity="center"
-            android:text="@string/med_ui_symbol"
-            android:textSize="28sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/med_ui_etapa_02_resultados"
+            android:textSize="12sp"
+            android:includeFontPadding="false"
+            android:textColor="@color/med_teal"
+            android:id="@+id/tv_result_stage" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/med_ui_interacoes_encontradas"
+            android:textSize="26sp"
+            android:includeFontPadding="false"
             android:textColor="@color/med_primary"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="@string/med_ui_voltar"/>
+            android:id="@+id/tv_result_title" />
 
-        
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_resultados"
-        android:textSize="18sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_ink"/>
+        <LinearLayout
+            android:id="@+id/ll_analysis_loading"
+            android:accessibilityLiveRegion="polite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/pb_analysis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:indeterminate="true"
+                app:indicatorColor="@color/med_teal"
+                app:trackColor="@color/med_soft"
+                app:trackThickness="4dp"
+                app:trackCornerRadius="2dp" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/inter_regular"
+                android:text="@string/med_ui_aguarde_a_identificacao_das_possiveis_interac"
+                android:textSize="14sp"
+                android:includeFontPadding="false"
+                android:textColor="@color/med_muted" />
 
+            <TextView
+                android:id="@+id/tv_loading_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/inter_regular"
+                android:text="@string/med_ui_simulacao_com_dados_ficticios"
+                android:textSize="12sp"
+                android:includeFontPadding="false"
+                android:textColor="@color/med_muted" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:importantForAccessibility="no"
+            android:id="@+id/view_loading_footer"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/ll_analysis_error"
+            android:accessibilityLiveRegion="polite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <LinearLayout
+                android:id="@+id/ll_connection_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp"
+                android:padding="16dp"
+                android:background="@drawable/med_bg_error_panel"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/med_ui_falha_de_conexao"
+                    android:textSize="20sp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/med_grave"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/med_ui_verifique_a_conexao_os_medicamentos_seleciona"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/inter_regular"
+                    android:textColor="@color/med_muted"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_service_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/med_ui_o_servico_nao_respondeu_nenhuma_analise_foi_c"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter_regular"
+                android:textColor="@color/med_muted"
+                android:includeFontPadding="false"
+                android:visibility="gone" />
+
+            <com.example.medalerta.presentation.components.InlineNoticeView
+                android:id="@+id/notice_invalid_response"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_error_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/med_ui_simulacao_de_desenvolvimento"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_regular"
+                android:textColor="@color/med_muted"
+                android:includeFontPadding="false" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_retry"
+                style="@style/Widget.MedAlerta.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/med_ui_tentar_novamente"
+                android:fontFamily="@font/inter_semibold"
+                android:textSize="16sp"
+                android:textAllCaps="false"
+                android:textColor="@color/med_button_text"
+                app:backgroundTint="@color/med_button_background"
+                app:cornerRadius="6dp"
+                android:minHeight="56dp"
+                android:singleLine="false" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_result_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/inter_regular"
+            android:text="@string/med_ui_2_medicamentos_1_interacao_cadastrada"
+            android:textSize="14sp"
+            android:includeFontPadding="false"
+            android:textColor="@color/med_muted"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <com.example.medalerta.presentation.components.InlineNoticeView
+            android:id="@+id/notice_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:id="@+id/ll_interactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:minHeight="64dp"
+                android:baselineAligned="false">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tv_severe_count"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="@string/med_ui_1"
+                        android:textSize="26sp"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/med_grave" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="@string/med_ui_graves"
+                        android:textSize="12sp"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/med_grave" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tv_moderate_count"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="@string/med_ui_0"
+                        android:textSize="26sp"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/med_moderada" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="@string/med_ui_moderadas"
+                        android:textSize="12sp"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/med_moderada" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tv_mild_count"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="@string/med_ui_0"
+                        android:textSize="26sp"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/med_leve" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:text="@string/med_ui_leves"
+                        android:textSize="12sp"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/med_leve" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/med_line" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="@string/med_ui_interacoes_por_gravidade"
+                android:textSize="12sp"
+                android:includeFontPadding="false"
+                android:textColor="@color/med_teal" />
+
+            <LinearLayout
+                android:id="@+id/ll_interaction_cards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/inter_regular"
+                android:text="@string/med_ui_classificacao_conforme_os_dados_retornados_pe"
+                android:textSize="14sp"
+                android:includeFontPadding="false"
+                android:textColor="@color/med_muted" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_return_selection"
+            style="@style/Widget.MedAlerta.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/med_ui_voltar_a_selecao"
+            android:fontFamily="@font/inter_semibold"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="@color/med_primary"
+            app:backgroundTint="@color/med_soft"
+            app:cornerRadius="6dp"
+            android:minHeight="56dp"
+            android:singleLine="false"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:id="@+id/view_empty_result_spacer"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_new_analysis"
+            style="@style/Widget.MedAlerta.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/inter_semibold"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:text="@string/med_ui_nova_analise"
+            android:textColor="@color/med_button_text"
+            app:backgroundTint="@color/med_button_background"
+            app:cornerRadius="6dp"
+            android:minHeight="56dp"
+            android:singleLine="false"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/tv_result_advice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/inter_regular"
+            android:text="@string/med_ui_nao_substitui_avaliacao_profissional"
+            android:textSize="12sp"
+            android:includeFontPadding="false"
+            android:textColor="@color/med_muted"
+            android:visibility="gone" />
     </LinearLayout>
-
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_etapa_02_resultados"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_teal"/>
-
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_interacoes_encontradas"
-        android:textSize="26sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_primary"/>
-
-    <TextView
-        android:id="@+id/result_summary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_regular"
-        android:text="@string/med_ui_2_medicamentos_1_interacao_cadastrada"
-        android:textSize="14sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_muted"/>
-
-    <include
-        android:id="@+id/result_notice"
-        layout="@layout/component_notice_inline"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"/>
-
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="12dp"
-    android:orientation="horizontal"
-    android:gravity="center_vertical" android:minHeight="64dp" android:baselineAligned="false">
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
-
-        
-    <TextView
-        android:id="@+id/count_grave"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_1"
-        android:textSize="26sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_grave"/>
-
-        
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_graves"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_grave"/>
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
-
-        
-    <TextView
-        android:id="@+id/count_moderada"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_0"
-        android:textSize="26sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_moderada"/>
-
-        
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_moderadas"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_moderada"/>
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
-
-        
-    <TextView
-        android:id="@+id/count_leve"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_0"
-        android:textSize="26sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_leve"/>
-
-        
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_leves"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_leve"/>
-
-
-    </LinearLayout>
-</LinearLayout>
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="12dp"
-        android:background="@color/med_line"/>
-
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_semibold"
-        android:text="@string/med_ui_interacoes_por_gravidade"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_teal"/>
-
-    <include
-        android:id="@+id/result_interaction"
-        layout="@layout/component_interaction_grave"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"/>
-    
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_regular"
-        android:text="@string/med_ui_classificacao_conforme_os_dados_retornados_pe"
-        android:textSize="14sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_muted"/>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button_save_history"
-        style="@style/Widget.MedAlerta.Button.Primary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_semibold"
-        android:textSize="16sp"
-        android:textAllCaps="false"
-        android:text="@string/med_ui_salvar_no_historico"
-        android:textColor="@color/med_button_text"
-        app:backgroundTint="@color/med_button_background"
-        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button_edit_selection"
-        style="@style/Widget.MedAlerta.Button.Secondary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_semibold"
-        android:textSize="16sp"
-        android:textAllCaps="false"
-        android:text="@string/med_ui_editar_medicamentos"
-        android:textColor="@color/med_primary"
-        app:backgroundTint="@color/med_soft"
-        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button_restart_analysis"
-        style="@style/Widget.MedAlerta.Button.Secondary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_semibold"
-        android:textSize="16sp"
-        android:textAllCaps="false"
-        android:text="@string/med_ui_nova_analise"
-        android:textColor="@color/med_primary"
-        app:backgroundTint="@color/med_soft"
-        app:cornerRadius="6dp" android:minHeight="56dp" android:singleLine="false"/>
-
-    <TextView
-        
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter_regular"
-        android:text="@string/med_ui_nao_substitui_avaliacao_profissional"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:textColor="@color/med_muted"/>
-
-
-    </LinearLayout>
-
 </ScrollView>

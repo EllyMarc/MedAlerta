@@ -41,3 +41,15 @@ Os documentos, materiais complementares e arquivos relacionados ao desenvolvimen
 **Google Drive:** [Link da pasta aqui](https://drive.google.com/drive/folders/1lnikUh3LJ4QkwXEYKN6ad0BC0oVFbHdF?usp=sharing)
 **Relatório:** [Link do Relatório](https://docs.google.com/document/d/1LA19-CB6BBTFXMNU-8BW6WRIMQeXcObP_hAbSFHDzIs/edit?usp=sharing)
 
+## Front-end Android
+
+Abra a pasta `android/` no Android Studio. O projeto usa Java, XML, View Binding e Material Components, com JDK 25 para o Gradle, Android SDK 37 e suporte a partir do Android 7.0 (API 24).
+
+O fluxo usa quatro Activities, quatro layouts e estados controlados em Java. O catálogo demonstrativo permite pesquisar e selecionar medicamentos, consultar interações e abrir o detalhe do cartão selecionado. A demonstração usa o par fictício A + B e identifica os limites desses dados. A integração Android → Retrofit → API Spring Boot → MySQL depende da validação do contrato com a equipe.
+
+```bash
+cd android
+./gradlew assembleDebug lintDebug testDebugUnitTest
+```
+
+Consulte o [guia de integração](docs/frontend.md) para os quatro layouts, o fluxo e a migração dos IDs.

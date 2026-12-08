@@ -10,7 +10,6 @@ public final class DemoAnalysisRules {
         return "A".equals(id) || "B".equals(id) || "C".equals(id);
     }
 
-    /** A única interação cadastrada na amostra é A + B. */
     public static boolean hasRegisteredInteraction(Collection<String> ids) {
         return ids != null && ids.contains("A") && ids.contains("B");
     }
