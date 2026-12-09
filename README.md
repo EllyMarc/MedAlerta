@@ -5,7 +5,7 @@
   <p>Aplicativo Android · Ciência da Computação · Universidade Federal de Rondônia</p>
   <p>
     <a href="https://github.com/EllyMarc/MedAlerta/releases/download/v1.0.0/app-release.apk"><strong>Baixar APK</strong></a> &nbsp;·&nbsp;
-    <a href="https://github.com/EllyMarc/MedAlerta/releases/tag/v1.0.0">Release v1.0.0</a> &nbsp;·&nbsp;
+    <a href="https://github.com/EllyMarc/MedAlerta/releases/tag/v1.0.0">Release</a> &nbsp;·&nbsp;
     <a href="https://www.figma.com/design/yQgs54PRyjuc5boaJOX15L/MedAlerta?node-id=2-136">Protótipo</a>
   </p>
   <p>
@@ -22,7 +22,7 @@
 
 ## Visão geral
 
-O **MedAlerta** é um aplicativo Android voltado à consulta de possíveis interações medicamentosas, especialmente no contexto da polifarmácia — o uso concomitante de múltiplos medicamentos. A solução permite pesquisar medicamentos de um catálogo, selecionar uma combinação e consultar interações registradas em uma base de dados própria.
+O **MedAlerta** é um aplicativo Android voltado à consulta de possíveis interações medicamentosas, especialmente no contexto da polifarmácia (o uso concomitante de múltiplos medicamentos). A solução permite pesquisar medicamentos de um catálogo, selecionar uma combinação e consultar interações registradas em uma base de dados própria.
 
 Desenvolvido no contexto acadêmico da disciplina de Programação para Dispositivos Móveis da Universidade Federal de Rondônia (UNIR), o projeto integra uma interface móvel, uma API REST em Java e um banco de dados relacional MySQL. A versão `v1.0.0` representa a entrega do projeto em seu escopo acadêmico.
 
