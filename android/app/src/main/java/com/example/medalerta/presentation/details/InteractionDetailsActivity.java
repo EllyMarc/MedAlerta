@@ -49,9 +49,6 @@ public class InteractionDetailsActivity extends AppCompatActivity {
                 interaction.firstMedication, interaction.secondMedication));
         binding.tvDetailIngredients.setText(interaction.ingredients);
         binding.tvDetailDescription.setText(interaction.description);
-        binding.tvDetailConsequences.setText(interaction.consequences);
-        binding.tvDetailRecommendations.setText(interaction.recommendations);
-        binding.tvDetailSource.setText(interaction.source);
 
         binding.noticeDetails.setNotice(
                 getText(R.string.med_details_notice_title),

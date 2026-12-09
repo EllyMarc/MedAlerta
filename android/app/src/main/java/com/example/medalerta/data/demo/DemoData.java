@@ -56,10 +56,7 @@ public final class DemoData {
                 context.getString(R.string.med_demo_medication_name, "A"),
                 context.getString(R.string.med_demo_medication_name, "B"),
                 context.getString(R.string.med_ui_principio_ativo_a_principio_ativo_b),
-                context.getString(R.string.med_ui_exemplo_ficticio_a_descricao_real_sera_fornec),
-                context.getString(R.string.med_ui_nao_disponiveis_no_exemplo),
-                context.getString(R.string.med_ui_nenhuma_recomendacao_clinica_fornecida),
-                context.getString(R.string.med_ui_dados_ficticios_sem_fonte_clinica)));
+                context.getString(R.string.med_ui_exemplo_ficticio_a_descricao_real_sera_fornec)));
     }
 
     private MedicationOption medication(String id, String ingredientId) {

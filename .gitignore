@@ -14,7 +14,15 @@ Thumbs.db
 # Maven
 **/target/
 
-# Configurações locais e arquivos secretos
+# Configurações locais e arquivos com segredos
 .env
 .env.*
 !.env.example
+
+# Backups locais (caso necessário))
+android_backup_antes_atualizacao/
+android/api-em-desenvolvimento/
+*.bak
+
+# Arquivos de configuração locais
+application-local.properties

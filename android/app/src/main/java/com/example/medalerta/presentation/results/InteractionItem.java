@@ -28,20 +28,15 @@ public final class InteractionItem implements Serializable {
     public final String secondMedication;
     public final String ingredients;
     public final String description;
-    public final String consequences;
-    public final String recommendations;
-    public final String source;
+
 
     public InteractionItem(Severity severity, String firstMedication, String secondMedication, String ingredients,
-                           String description, String consequences, String recommendations,
-                           String source) {
+                           String description) {
         this.severity = severity;
         this.firstMedication = firstMedication;
         this.secondMedication = secondMedication;
         this.ingredients = ingredients;
         this.description = description;
-        this.consequences = consequences;
-        this.recommendations = recommendations;
-        this.source = source;
+
     }
 }

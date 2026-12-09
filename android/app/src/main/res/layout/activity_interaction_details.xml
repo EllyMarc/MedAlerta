@@ -112,70 +112,7 @@
             android:textSize="14sp"
             android:includeFontPadding="false"
             android:textColor="@color/med_muted" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/med_ui_possiveis_consequencias"
-            android:textSize="18sp"
-            android:includeFontPadding="false"
-            android:textColor="@color/med_ink" />
-
-        <TextView
-            android:id="@+id/tv_detail_consequences"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_regular"
-            android:text="@string/med_ui_nao_disponiveis_no_exemplo"
-            android:textSize="14sp"
-            android:includeFontPadding="false"
-            android:textColor="@color/med_muted" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/med_ui_recomendacoes_gerais"
-            android:textSize="18sp"
-            android:includeFontPadding="false"
-            android:textColor="@color/med_ink" />
-
-        <TextView
-            android:id="@+id/tv_detail_recommendations"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_regular"
-            android:text="@string/med_ui_nenhuma_recomendacao_clinica_fornecida"
-            android:textSize="14sp"
-            android:includeFontPadding="false"
-            android:textColor="@color/med_muted" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/med_ui_fonte_da_informacao"
-            android:textSize="18sp"
-            android:includeFontPadding="false"
-            android:textColor="@color/med_ink" />
-
-        <TextView
-            android:id="@+id/tv_detail_source"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_regular"
-            android:text="@string/med_ui_dados_ficticios_sem_fonte_clinica"
-            android:textSize="14sp"
-            android:includeFontPadding="false"
-            android:textColor="@color/med_muted" />
-
+       
         <com.example.medalerta.presentation.components.InlineNoticeView
             android:id="@+id/notice_details"
             android:layout_width="match_parent"
