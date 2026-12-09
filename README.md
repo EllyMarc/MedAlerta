@@ -2,6 +2,14 @@
 
 O **MedAlerta** é um aplicativo Android que tem como objetivo auxiliar na identificação de possíveis interações medicamentosas, especialmente em pacientes que utilizam múltiplos medicamentos. Integrado a uma API própria e a um banco de dados MySQL, o projeto busca facilitar o acesso a informações sobre medicamentos e seus possíveis riscos, contribuindo para o uso mais consciente e seguro.
 
+### Aplicativo Android
+
+Como baixar
+O aplicativo está disponível para download na seção [Releases](../../releases) deste repositório.
+1. Acesse a versão mais recente.
+2. Baixe o arquivo APK disponibilizado.
+3. Instale o aplicativo em seu dispositivo Android.
+
 ## Funcionalidades desenvolvidas
 
 - [x] Consulta e listagem de medicamentos cadastrados na API.
@@ -90,14 +98,6 @@ Corpo da requisição:
 
 A resposta apresenta os princípios ativos envolvidos, a gravidade e a descrição da interação identificada.
 
-## Como executar o projeto
-
-### Aplicativo Android
-Como baixar
-O aplicativo está disponível para download na seção [Releases](../../releases) deste repositório.
-1. Acesse a versão mais recente.
-2. Baixe o arquivo APK disponibilizado.
-3. Instale o aplicativo em seu dispositivo Android.
 
 
 ## ⚠️ Aviso importante ⚠️
