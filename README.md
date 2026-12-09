@@ -2,7 +2,6 @@
   <img src="assets/readme/logo-animated.gif" alt="MedAlerta — Análise de interações medicamentosas" width="780" />
   <h1>MedAlerta</h1>
   <p><strong>Análise de interações medicamentosas</strong></p>
-  <p>Aplicativo Android · Ciência da Computação · Universidade Federal de Rondônia</p>
   <p>
     <a href="https://github.com/EllyMarc/MedAlerta/releases/download/v1.0.0/app-release.apk"><strong>Baixar APK</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/EllyMarc/MedAlerta/releases/tag/v1.0.0">Release</a> &nbsp;·&nbsp;
