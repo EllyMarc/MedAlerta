@@ -26,3 +26,6 @@ android/api-em-desenvolvimento/
 
 # Arquivos de configuração locais
 application-local.properties
+
+# APK e arquivos gerados para distribuição
+android/app/release/
